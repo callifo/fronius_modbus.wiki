@@ -100,8 +100,8 @@ limit or grid power that is off shows as no limit. A limit set in Home
 Assistant in such a mode also switches its rate on, or it would have no effect.
 See [With evcc](#with-evcc).
 
-A mode another controller sets replaces the one chosen in Home Assistant, with
-a warning in the log. Some register images are two modes at once, because a
+A mode another controller sets replaces the one chosen in Home Assistant; the
+select's history shows each change, and the log has it at info level. Some register images are two modes at once, because a
 rate at 0 W reads like a block mode: `PV Charge Limit` at 0 W and
 `Block Charging`, `Discharge to Grid` at 0 W and `Block Charging`,
 `Discharge Limit` or `Charge from Grid` at 0 W and `Block Discharging`. Such an
@@ -110,7 +110,7 @@ another controller sets the rate to 0 W (evcc's hold charge after a PV charge
 limit), the select follows the registers. After a restart Home Assistant has
 written nothing yet, so such an image shows as the block mode. A mode written
 from Home Assistant that the inverter does not take is shown as written for a
-few polls, then the inverter's mode wins, also with a warning.
+few polls, then the inverter's mode wins, with a warning in the log.
 
 ### With evcc
 
@@ -126,8 +126,10 @@ integration shows them as these storage modes:
 | holdcharge | `StorCtl_Mod` 1, `InWRte` 0 % | `Block Charging` |
 | discharge | `StorCtl_Mod` 0, `InWRte` −100 %, `OutWRte` 100 %, `StorCtl_Mod` 3 | `Discharge to Grid` |
 
-- **Each evcc switch is shown within one update**, with one warning in the log
-  ("Storage mode changed outside Home Assistant"), whatever mode came before.
+- **Each evcc switch is shown within one update**, whatever mode came before.
+  The select's history keeps every switch; the log has it at info level
+  ("Storage mode changed outside Home Assistant"), not as a warning, since it is
+  normal operation with evcc.
   Right after you changed a storage setting in Home Assistant it takes up to
   three updates, while the integration waits for the inverter to confirm that
   change.
