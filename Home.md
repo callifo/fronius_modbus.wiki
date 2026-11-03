@@ -45,7 +45,7 @@ Requires **Home Assistant 2026.9.0** or newer.
 | [[How Data Updates]] | The Modbus and Web API polls, writes, outages, reloads |
 | [[Examples]] | Automations for dynamic prices, negative prices and notifications |
 | [[Troubleshooting and Diagnostics]] | Error messages, repair notices, logs, diagnostics, the dump tool, known limitations |
-| [[Migration]] | Coming from 0.3.x or an older entry |
+| [[Migration]] | Coming from 0.3.x, redpomodoro or an older entry |
 
 ## Where the facts come from
 

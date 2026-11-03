@@ -94,6 +94,25 @@ against the old texts (`is_state(..., "Auto")`,
   inverter's events (see [[Events and Throttling]]).
 - A diagnostics download with the raw SunSpec register map.
 
+## Coming from redpomodoro/fronius_modbus
+
+The last release of [redpomodoro/fronius_modbus](https://github.com/redpomodoro/fronius_modbus)
+is 0.1.9. The domain is the same, so the entry is taken over, but most of its
+entities are not migrated yet:
+
+- Only the MPPT sensors keep their history. The other entities stay behind as
+  unavailable with their history, and new ones appear beside them, some with a
+  `_2` suffix. The inverter, battery and meter devices each show up twice.
+- Going through 0.3.x does not help: that step removes most of the old entities.
+- An entry from 0.1.9 has no web login. Home Assistant asks for one after the
+  update; the entities that need it appear once you have logged in.
+
+Migrating these entities is tracked in
+[issue 155](https://github.com/callifo/fronius_modbus/issues/155). If you can
+wait for it, stay on your current version until then. If 0.1.9 no longer loads
+for you (`cannot import name 'unpack_bitstring'`), update now and remove the
+leftover entities by hand afterwards; take a Home Assistant backup first.
+
 ## Entries without a valid login
 
 Entries created with older Modbus-only versions are migrated with safe
