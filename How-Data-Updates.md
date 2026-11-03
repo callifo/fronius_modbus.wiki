@@ -86,11 +86,15 @@ so it can run beside other integrations that talk to the same inverter.
 
 ## Derived values
 
-- **Load** is the household consumption, from the primary smart meter: for a
-  meter at the feed-in point the meter's power plus the inverter's AC power,
-  for a meter in the consumption path that meter's power. It needs the
-  meter's location, which the inverter reports without a login, and is
-  unknown without it, and while a negative sum could be battery charging.
+- **Load** is the household's net demand, from the primary smart meter: for
+  a meter at the feed-in point the meter's power plus the inverter's AC power,
+  for a meter in the consumption path that meter's power. The meter is read
+  right after the inverter, and an update in which the two reads lie more than
+  half a second apart has no load. Generation behind the meter that the
+  inverter does not see, such as a balcony inverter or an AC-coupled battery,
+  is not in it: the value is the consumption minus that generation, and
+  negative while that generation exports. It needs the meter's location,
+  which the inverter reports without a login, and is unknown without it.
 - **Grid status** comes from the meter and the inverter frequency:
   `on_grid_operating` with both within 50 ± 0.2 Hz; `off_grid_operating` with
   the meter outside that band while the inverter runs at 45 to 55 Hz (in

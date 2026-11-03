@@ -332,7 +332,7 @@ The meaning of each entity, with the register or field behind it. The controls a
 | AC limit rate | The AC limit in watts as the inverter holds it; the control of the same name sets it. |
 | Isolation Resistance | The DC isolation resistance in MΩ. |
 | Export soft limit | The soft export limit in watts as the inverter holds it, over the Web API; unknown while it is off. Requires the `technician` role; set it with the control of the same name. |
-| Load | The household consumption, derived from the primary smart meter. For a meter at the feed-in point it is the meter's power plus the inverter's AC power; for a meter in the consumption path it is that meter's power. It needs the meter's location from the inverter's `PowerMeter` endpoint and is unknown without it, and while a negative sum could be battery charging. |
+| Load | The household's net demand, derived from the primary smart meter. For a meter at the feed-in point it is the meter's power plus the inverter's AC power, read right after each other; for a meter in the consumption path it is that meter's power. Generation behind the meter that the inverter does not see (a balcony inverter, an AC-coupled battery) is not in it, so it is the consumption minus that generation and negative while that generation exports. It needs the meter's location from the inverter's `PowerMeter` endpoint and is unknown without it, and for an update in which the inverter and meter reads lie more than half a second apart. |
 
 ### Inverter diagnostics
 
