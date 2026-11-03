@@ -177,9 +177,11 @@ both write keep replacing each other's mode.
 
 The diagnostic sensor `Core storage control mode` shows `StorCtl_Mod` as the
 direction the battery is driven: in Charge from Grid it shows *Charge*, in
-Discharge to Grid *Discharge*. `Charging power` and `Discharging power` show the
-rates `InWRte` and `OutWRte` in percent of `WChaMax`; a negative rate is a grid
-mode's power.
+Discharge to Grid *Discharge*. Only the rates `StorCtl_Mod` switches on count,
+as for the storage mode. `Charging power` and `Discharging power` show the
+rates `InWRte` and `OutWRte` in percent of `WChaMax` as the registers hold them;
+a negative rate is a grid mode's power, and a rate `StorCtl_Mod` keeps off is
+ignored by the inverter.
 
 ## Web API controls
 
