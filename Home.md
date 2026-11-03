@@ -1,6 +1,6 @@
 # Fronius Modbus
 
-This wiki covers the [Fronius Modbus](https://github.com/Varitras/fronius_modbus)
+This wiki covers the [Fronius Modbus](https://github.com/callifo/fronius_modbus)
 Home Assistant integration. It reads Fronius GEN24 and Verto inverters, their
 smart meters and their battery over Modbus TCP (SunSpec), and controls the
 battery and the inverter's output limits. A login to the inverter's local Web
@@ -9,11 +9,12 @@ settings Modbus does not carry. The inverter's web interface also reports
 module temperatures, fans, battery health and the inverter's event log,
 without a login.
 
-It is a fork of [callifo/fronius_modbus](https://github.com/callifo/fronius_modbus),
-itself derived from redpomodoro/fronius_modbus, rewritten onto Home
-Assistant's shared Modbus connection. Entries, entity IDs and history of the
-earlier integration carry over, except the module sensors when coming straight
-from callifo 0.2.7 or older (see [[Migration]]).
+It began as [redpomodoro/fronius_modbus](https://github.com/redpomodoro/fronius_modbus)
+and continued here. Version 1.0 is a rewrite onto Home Assistant's shared Modbus
+connection, developed in the Varitras/fronius_modbus fork and merged back into
+this repository. Entries, entity IDs and history of the 0.3.x releases carry
+over, except the module sensors when coming straight from 0.2.7 or older (see
+[[Migration]]).
 
 ## Supported devices
 
@@ -44,7 +45,7 @@ Requires **Home Assistant 2026.9.0** or newer.
 | [[How Data Updates]] | The Modbus and Web API polls, writes, outages, reloads |
 | [[Examples]] | Automations for dynamic prices, negative prices and notifications |
 | [[Troubleshooting and Diagnostics]] | Error messages, repair notices, logs, diagnostics, the dump tool, known limitations |
-| [[Migration]] | Coming from callifo/fronius_modbus or an older entry |
+| [[Migration]] | Coming from 0.3.x or an older entry |
 
 ## Where the facts come from
 
@@ -52,7 +53,7 @@ Unless a sentence says it was seen on an inverter or comes from Fronius'
 documents, it describes how the integration behaves. Observations come from a
 GEN24 and, where stated, a Verto; another model or firmware may behave
 differently. Reports from other models are welcome as an
-[issue](https://github.com/Varitras/fronius_modbus/issues).
+[issue](https://github.com/callifo/fronius_modbus/issues).
 
 Reference from Fronius:
 [operating instructions 42,0410,2649 (PDF)](https://www.fronius.com/~/downloads/Solar%20Energy/Operating%20Instructions/42,0410,2649.pdf).

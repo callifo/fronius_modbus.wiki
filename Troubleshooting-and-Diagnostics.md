@@ -17,7 +17,7 @@
 | Setting up this inverter is already in progress. | Another setup dialog for this inverter, such as its discovery card, is still open; finish or close it. |
 | Invalid host address | Enter the inverter's IP address or host name. |
 | Invalid port number | The port must be a valid TCP port. |
-| Unknown error | Unexpected; the log has the details. Please report it as an [issue](https://github.com/Varitras/fronius_modbus/issues). |
+| Unknown error | Unexpected; the log has the details. Please report it as an [issue](https://github.com/callifo/fronius_modbus/issues). |
 
 ## Messages when you set a value
 
@@ -79,12 +79,12 @@ diagnostics*. The download includes which parts the last poll read and which
 failed, the Web API values, and the raw SunSpec register map. Serial numbers
 and the Modbus restriction IP are redacted. It also works while the inverter
 is offline, as long as the entry was loaded before it went offline. Attach it
-to an [issue](https://github.com/Varitras/fronius_modbus/issues)
+to an [issue](https://github.com/callifo/fronius_modbus/issues)
 after looking through it.
 
 ## The inverter dump tool
 
-On Windows, [`tools/inverter_dump.bat`](https://github.com/Varitras/fronius_modbus/tree/main/tools)
+On Windows, [`tools/inverter_dump.bat`](https://github.com/callifo/fronius_modbus/tree/main/tools)
 collects everything the inverter reads out, for a device that is not verified
 yet. It starts `inverter_dump.ps1` next to it; both files are needed, nothing
 else is installed.

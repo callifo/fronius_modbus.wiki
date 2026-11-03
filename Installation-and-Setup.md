@@ -27,7 +27,7 @@ never expose port 502 to the internet.
 Modbus connection from Home Assistant's own `modbus` integration.
 
 **HACS:** in HACS, open the menu (three dots, top right) → *Custom
-repositories*, add `https://github.com/Varitras/fronius_modbus` with the type
+repositories*, add `https://github.com/callifo/fronius_modbus` with the type
 *Integration*, open the repository in HACS, download it and restart Home
 Assistant.
 

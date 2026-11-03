@@ -1,12 +1,12 @@
 # Migration
 
-## Coming from callifo/fronius_modbus
+## Coming from 0.3.x
 
 The integration uses the same `fronius_modbus` domain. Install it over the
 earlier integration (see [[Installation and Setup]]) and restart; existing
 entries are migrated on the first start. What changes is checked against
 callifo 0.3.4. Breaking changes are listed in the
-[CHANGELOG](https://github.com/Varitras/fronius_modbus/blob/main/CHANGELOG.md).
+[CHANGELOG](https://github.com/callifo/fronius_modbus/blob/main/CHANGELOG.md).
 
 ### What stays
 
