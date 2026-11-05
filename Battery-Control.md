@@ -71,6 +71,10 @@ corresponds to these controls (observed, not documented by Fronius):
 
 ### What the inverter refuses, and the integration refuses first
 
+This section and [With evcc](#with-evcc) describe 1.4.0b3 and later. In 1.4.0b2
+the integration still judges both rates, so with another controller it can show
+another mode than described here.
+
 The limits and grid powers are percentages of `WChaMax`, the battery's
 charge/discharge reference power (model 124), and the number's range follows
 it. A value is checked against the registers the inverter holds right now,
@@ -101,8 +105,9 @@ Assistant in such a mode also switches its rate on, or it would have no effect.
 See [With evcc](#with-evcc).
 
 A mode another controller sets replaces the one chosen in Home Assistant; the
-select's history shows each change, and the log has it at info level. Some register images are two modes at once, because a
-rate at 0 W reads like a block mode: `PV Charge Limit` at 0 W and
+select's history shows each change, and the log has it at info level. Some
+register images are two modes at once, because a rate at 0 W reads like a block
+mode: `PV Charge Limit` at 0 W and
 `Block Charging`, `Discharge to Grid` at 0 W and `Block Charging`,
 `Discharge Limit` or `Charge from Grid` at 0 W and `Block Discharging`. Such an
 image keeps the chosen mode while it holds what Home Assistant wrote; when
@@ -148,8 +153,9 @@ integration shows them as these storage modes:
   holdcharge that direction is switched off; setting a limit in Home Assistant
   also switches it on (`StorCtl_Mod` 3), so the limit applies.
 - **A limit right after evcc switched** is refused with "The inverter is no
-  longer in the selected storage mode; select it again" while the next update has
-  not shown evcc's change yet, instead of overwriting evcc's setting.
+  longer in the selected storage mode, for example after a schedule or another
+  controller changed it. Select the mode again." while the next update has not
+  shown evcc's change yet, instead of overwriting evcc's setting.
 - **Grid charging stays allowed.** evcc's charge sets `ChaGriSet` (Modbus grid
   charging) to 1 and never back; the `Grid charging` sensor shows it.
 - **Curtailment.** evcc's curtail writes the inverter's AC limit (`WMaxLimPct`,
@@ -177,8 +183,8 @@ both write keep replacing each other's mode.
 
 The diagnostic sensor `Core storage control mode` shows `StorCtl_Mod` as the
 direction the battery is driven: in Charge from Grid it shows *Charge*, in
-Discharge to Grid *Discharge*. Only the rates `StorCtl_Mod` switches on count,
-as for the storage mode. `Charging power` and `Discharging power` show the
+Discharge to Grid *Discharge*. From 1.4.0b3, only the rates `StorCtl_Mod`
+switches on count, as for the storage mode. `Charging power` and `Discharging power` show the
 rates `InWRte` and `OutWRte` in percent of `WChaMax` as the registers hold them;
 a negative rate is a grid mode's power, and a rate `StorCtl_Mod` keeps off is
 ignored by the inverter.
