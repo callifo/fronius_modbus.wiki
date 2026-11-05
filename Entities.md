@@ -359,7 +359,7 @@ The meaning of each entity, with the register or field behind it. The controls a
 | Charge status | `holding` / `charging` / `discharging` (plus `off`, `empty`, `full`, `testing`). |
 | Modbus storage reserve | Model 124 `MinRsvPct`. Not the SoC minimum of the inverter's own UI; see [Battery Control](Battery-Control#two-minimum-soc-values). |
 | Core storage control mode | The storage control register (`StorCtl_Mod`) as the direction the battery is driven: in `Charge from Grid` it shows `charge`, in `Discharge to Grid` `discharge`; diagnostic. `Storage Control Mode` is the one to set. |
-| Charging power<br>Discharging power | The charge and discharge rates (`InWRte`, `OutWRte`) the current mode holds, in percent of `WChaMax`; a negative rate is a grid mode's power; diagnostic. |
+| Charging power<br>Discharging power | The charge and discharge rates (`InWRte`, `OutWRte`) as the registers hold them, in percent of `WChaMax`; a negative rate is a grid mode's power. A rate `StorCtl_Mod` keeps off is ignored by the inverter and may hold what another controller left; diagnostic. |
 | Charge/discharge reference power | `WChaMax`, the power the rates are a percentage of; diagnostic. |
 | Grid charging | Whether the storage may charge from the grid (`ChaGriSet`); diagnostic. |
 | Capacity<br>Maximum charge rate<br>Maximum discharge rate | The battery's nameplate (model 120); diagnostic. |

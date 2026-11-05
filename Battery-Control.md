@@ -77,25 +77,92 @@ it. A value is checked against the registers the inverter holds right now,
 read before the write, and refused with a message instead of a bare Modbus
 error where the inverter would refuse it:
 
-- **0 W in both directions.** With one limit at 0 W, 0 W (or a value that
-  rounds to it) for the other is refused: the inverter does not take both
-  directions blocked. The same holds for `Block Discharging` and
-  `Block Charging`, whose one free limit cannot go to 0 W.
+- **0 W in both directions.** Where both limits are on (`Charge and
+  Discharge Limit`, `Block Discharging`, `Block Charging`), 0 W (or a value
+  that rounds to it) with the other side at 0 W is refused: the inverter does
+  not take both directions blocked. In `PV Charge Limit` and `Discharge Limit`
+  the other side is off, so 0 W is taken.
 - **The mode was left.** A limit or grid power is refused while the inverter's
   registers no longer hold the selected mode, for example after a schedule or
-  another controller changed it. Select the mode again.
+  another controller changed it, also when only a rate went to 0 W and the
+  next poll has not shown it yet. Select the mode again.
 - **A combined window another controller left.** A grid power beyond a
   combined charge and discharge limit another controller left in place is
   refused. Select the mode again to set the power freely.
 
 The mode the select shows is checked against the inverter's registers on
-every poll. A mode another controller sets replaces the one chosen in Home
-Assistant, with a warning in the log, unless the registers can still mean the
-chosen mode: the grid modes share register images with the block modes, and
-a limit another controller sets to 0 W keeps a limit mode, with the limit
-showing 0 W. A mode written from Home Assistant that the inverter does
-not take is shown as written for a few polls, then the inverter's mode wins,
-also with a warning.
+every poll. Only the rates `StorCtl_Mod` switches on count: in its charge mode
+(1) the inverter applies the charge rate alone, in its discharge mode (2) the
+discharge rate alone, and ignores the other. Another controller such as evcc
+leaves that other rate as it was, so its hold after discharging shows as
+`Block Discharging`, its hold charge after charging as `Block Charging`, and a
+limit or grid power that is off shows as no limit. A limit set in Home
+Assistant in such a mode also switches its rate on, or it would have no effect.
+See [With evcc](#with-evcc).
+
+A mode another controller sets replaces the one chosen in Home Assistant; the
+select's history shows each change, and the log has it at info level. Some register images are two modes at once, because a
+rate at 0 W reads like a block mode: `PV Charge Limit` at 0 W and
+`Block Charging`, `Discharge to Grid` at 0 W and `Block Charging`,
+`Discharge Limit` or `Charge from Grid` at 0 W and `Block Discharging`. Such an
+image keeps the chosen mode while it holds what Home Assistant wrote; when
+another controller sets the rate to 0 W (evcc's hold charge after a PV charge
+limit), the select follows the registers. After a restart Home Assistant has
+written nothing yet, so such an image shows as the block mode. A mode written
+from Home Assistant that the inverter does not take is shown as written for a
+few polls, then the inverter's mode wins, with a warning in the log.
+
+### With evcc
+
+evcc controls a GEN24's battery over Modbus with its `fronius-gen24` template.
+Each of its battery modes writes a fixed sequence of model 124 registers; the
+integration shows them as these storage modes:
+
+| evcc battery mode | What evcc writes | Storage Control Mode shows |
+|---|---|---|
+| normal | `StorCtl_Mod` 0, `OutWRte` 100 %, `InWRte` 100 % | `Auto` |
+| hold | `StorCtl_Mod` 2, `OutWRte` 0 % | `Block Discharging` |
+| charge | `ChaGriSet` 1, `StorCtl_Mod` 2, `OutWRte` minus evcc's maximum charge rate | `Charge from Grid` |
+| holdcharge | `StorCtl_Mod` 1, `InWRte` 0 % | `Block Charging` |
+| discharge | `StorCtl_Mod` 0, `InWRte` −100 %, `OutWRte` 100 %, `StorCtl_Mod` 3 | `Discharge to Grid` |
+
+- **Each evcc switch is shown within one update**, whatever mode came before.
+  The select's history keeps every switch; the log has it at info level
+  ("Storage mode changed outside Home Assistant"), not as a warning, since it is
+  normal operation with evcc.
+  Right after you changed a storage setting in Home Assistant it takes up to
+  three updates, while the integration waits for the inverter to confirm that
+  change.
+  evcc writes only one rate in hold, charge and holdcharge and leaves the other
+  as it was; the inverter ignores that other rate, and so does the integration.
+- **An update in the middle of evcc's sequence** can show the mode between two
+  of its writes for one update; the next one shows evcc's mode.
+- **The last writer wins.** A mode you select in Home Assistant replaces evcc's
+  until evcc writes again, and the other way round.
+- **Home Assistant's own 0 W stays.** `PV Charge Limit` or `Discharge to Grid`
+  at 0 W write the same registers as evcc's holdcharge; set from Home Assistant,
+  the mode stays. When evcc sets the rate to 0 after a limit you set, the select
+  follows evcc (`Block Charging` or `Block Discharging`).
+- **A limit while evcc holds the battery.** In `Block Charging` and
+  `Block Discharging` the other direction stays free to set. Under evcc's hold or
+  holdcharge that direction is switched off; setting a limit in Home Assistant
+  also switches it on (`StorCtl_Mod` 3), so the limit applies.
+- **A limit right after evcc switched** is refused with "The inverter is no
+  longer in the selected storage mode; select it again" while the next update has
+  not shown evcc's change yet, instead of overwriting evcc's setting.
+- **Grid charging stays allowed.** evcc's charge sets `ChaGriSet` (Modbus grid
+  charging) to 1 and never back; the `Grid charging` sensor shows it.
+- **Curtailment.** evcc's curtail writes the inverter's AC limit (`WMaxLimPct`,
+  `WMaxLim_Ena`); `AC limit rate` and `AC limit enable` show what evcc set, and a
+  value set there replaces evcc's until it writes again.
+- **After a restart** Home Assistant has written nothing yet, so the mode comes
+  from the registers alone: evcc's holdcharge and your own `PV Charge Limit` at
+  0 W then both show as `Block Charging`.
+- **evcc sets no timeout.** The inverter keeps evcc's last mode when evcc stops,
+  until another writer changes it.
+
+Let one controller own the storage mode and use the other to watch; two that
+both write keep replacing each other's mode.
 
 ## Modbus controls
 
@@ -110,9 +177,11 @@ also with a warning.
 
 The diagnostic sensor `Core storage control mode` shows `StorCtl_Mod` as the
 direction the battery is driven: in Charge from Grid it shows *Charge*, in
-Discharge to Grid *Discharge*. `Charging power` and `Discharging power` show the
-rates `InWRte` and `OutWRte` in percent of `WChaMax`; a negative rate is a grid
-mode's power.
+Discharge to Grid *Discharge*. Only the rates `StorCtl_Mod` switches on count,
+as for the storage mode. `Charging power` and `Discharging power` show the
+rates `InWRte` and `OutWRte` in percent of `WChaMax` as the registers hold them;
+a negative rate is a grid mode's power, and a rate `StorCtl_Mod` keeps off is
+ignored by the inverter.
 
 ## Web API controls
 
