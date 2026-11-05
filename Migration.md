@@ -136,6 +136,15 @@ area, name and automations.
 - Update straight to this version. Going through 0.3.x removes most of the old
   entities, and that cannot be repaired afterwards.
 
+**Do not uninstall the old repository.** The Marketplace removes the
+integration's configuration with it, and the update then has nothing to carry
+over. Instead, take a backup, replace the folder
+`config/custom_components/fronius_modbus` with the one from this release by
+hand, and restart. The Marketplace has no way yet to switch repositories, so it
+will not offer updates for this one
+([discussion](https://github.com/orgs/home-assistant/discussions/5394)). If you
+still run HACS, removing the repository there keeps the entry.
+
 ## Entries without a valid login
 
 Entries created with older Modbus-only versions are migrated with safe
