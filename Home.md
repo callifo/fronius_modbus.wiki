@@ -11,19 +11,22 @@ without a login.
 
 It began as [redpomodoro/fronius_modbus](https://github.com/redpomodoro/fronius_modbus)
 and continued here. Version 1.0 is a rewrite onto Home Assistant's shared Modbus
-connection, developed in the Varitras/fronius_modbus fork and merged back into
-this repository. Entries, entity IDs and history of the 0.3.x releases carry
+connection. Entries, entity IDs and history of the 0.3.x releases carry
 over, except the module sensors when coming straight from 0.2.7 or older (see
 [[Migration]]).
 
 ## Supported devices
 
-- Developed and checked on a **Symo GEN24 10.0** with a BYD Battery-Box
-  Premium HV and a Fronius Smart Meter TS 65A-3.
-- Other **GEN24, Verto and Tauro** models (Tauro ECO included), batteries
-  and meters should work: the integration discovers the SunSpec register map
-  at runtime, and Fronius publishes the same maps for them, the Tauro without
-  the storage model. They are untested here.
+- Developed on a **Symo GEN24 10.0** with a BYD Battery-Box Premium HV and a
+  Fronius Smart Meter TS 65A-3, and also confirmed on a **Verto 30.0 Plus**
+  with a Fronius Reserva battery.
+- Users ran the earlier 0.3.x versions on other models as well, such as other
+  Symo and Primo GEN24, Verto Plus, BYD Battery-Box batteries, and Smart Meter
+  TS 100A-1 and 63A. The 1.x code discovers each device through SunSpec and
+  should work on them too.
+- **Tauro** models (Tauro ECO included) should work the same way but have no
+  reports yet; Fronius publishes the same SunSpec register maps for them,
+  without the storage model.
 - Older inverters with a **Datamanager** (the SnapINverter family: Symo,
   Primo, Eco, Galvo without GEN24) are untested. Their Web API has other
   logins and paths, so they can only be set up *Without the web API*, with

@@ -6,7 +6,7 @@
 |---|---|
 | Modbus did not answer. Without the web API, switch Modbus TCP on in the inverter first and set the SunSpec model type to int + SF. | An entry *Without the web API* could not read the inverter over Modbus. Set the inverter's Modbus by hand (see [Installation and Setup](Installation-and-Setup#at-the-inverter)). With `float` as the model type the inverter model is not found either. |
 | Failed to connect | With a Web API role: the inverter did not answer, over Modbus or its web interface, or the login could not be made. Check the host and that the inverter is on. |
-| Login failed for the selected Web API role. | The inverter refused the password of the selected role. Use the local `customer` or `technician` password, not the Solar.web login (see [[Web API]]). |
+| Login failed for the selected Web API role. | The inverter refused the password of the selected role. Use the local `customer` or `technician` password, not the Solar.web login (see [[Web API]]). In one reported case, a correct password was refused until the inverter had been restarted. If nothing else helps, this may be worth a try. |
 | A password is required for the selected Web API role. | No password was entered and no stored token exists for this host and role. |
 | Another entry already uses this host. | One entry per inverter. |
 | Unsupported hardware. See logs. | The device's SunSpec common model does not name Fronius as the manufacturer. |
@@ -101,6 +101,8 @@ else is installed.
   such as a Datamanager, still gets its Solar API and Modbus read.
 - Meters are looked for at units 200 to 209; for another meter offset, start
   `inverter_dump.bat <address> -FirstMeterUnit <offset>`.
+- To look for a meter on every Modbus unit, start
+  `inverter_dump.bat <address> -AllUnits`. This can take several minutes.
 - By default serial numbers, IP and MAC addresses, host and system names are
   replaced with `<redacted>`, and the serial number in the SunSpec registers
   with zeros. Still look through the file before you share it.

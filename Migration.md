@@ -5,30 +5,30 @@
 The integration uses the same `fronius_modbus` domain. Install it over the
 earlier integration (see [[Installation and Setup]]) and restart; existing
 entries are migrated on the first start. What changes is checked against
-callifo 0.3.4. Breaking changes are listed in the
+0.3.3 and 0.3.4. Breaking changes are listed in the
 [CHANGELOG](https://github.com/callifo/fronius_modbus/blob/main/CHANGELOG.md).
 
 ### What stays
 
 - Entity IDs, unique IDs, history and statistics, and existing options.
 - A title you gave the entry.
-- Port and inverter address of an entry set up with callifo 0.2.x.
-- The role you chose, for an entry from callifo 0.3.2 or later. An older
+- Port and inverter address of an entry set up with 0.2.x.
+- The role you chose, for an entry from 0.3.2 or later. An older
   entry, or one without a stored role, takes the technician role when a
   technician token is stored, otherwise the customer role.
 - Both entities where two of them shared a unique id, and the sensors of MPPT
   strings that are dark at the update.
-- The module temperatures of callifo 0.3.3 and later (`AC Module Temperature`,
+- The module temperatures of 0.3.3 and later (`AC Module Temperature`,
   `DC Module Temperature`, `Battery Module Temperature`); they continue as
   `AC module 1 temperature`, `DC module temperature (3)` and
   `DC or battery module temperature`.
-- The entities whose unique ids the callifo 0.3.4-rc2 pre-release wrote in
+- The entities whose unique ids the 0.3.4-rc2 pre-release wrote in
   lowercase. Where that version left the earlier entity beside its own, the
   earlier one is kept with its history; the other goes.
 
 Coming straight from 0.2.7 or older, the MPPT and storage module sensors
 (`mppt1_power`, `mppt1_lfte` and the like) come back under new entity IDs, as
-they did with callifo 0.2.8.
+they did with 0.2.8.
 
 ### Enum states are keys now
 
@@ -54,6 +54,9 @@ against the old texts (`is_state(..., "Auto")`,
   genuine counter reset after three readings that agree; the earlier
   integration refuses every lower value for good.
 - A control set to the value the inverter already holds writes nothing.
+- `Load` can be negative: with other generation behind the grid meter that the
+  inverter does not see, it is the household's consumption minus that
+  generation. Up to 0.3.3 it stopped at 0 W.
 
 ### Setup and security
 
@@ -83,7 +86,28 @@ against the old texts (`is_state(..., "Auto")`,
   *Manual*. The earlier integration tied them to
   `Self-consumption optimisation`.
 - `Grid charge power` and `Grid discharge power` scale by their own rate
-  maximum; the earlier integration wrote each against the opposite one.
+  maximum; the earlier integration wrote each against the opposite one. If the
+  two maximums differ, check the values your automations set.
+- `PV charge limit` and `Discharge limit` convert watts with `WChaMax`, the
+  reference Fronius documents, instead of the battery's nameplate rating. If
+  the two differ, check the values your automations set.
+
+### New names
+
+These entities show a new name; their entity IDs stay, so automations keep
+working:
+
+| 0.3.3 | Now |
+|---|---|
+| Battery API mode | Self-consumption optimisation |
+| Core storage control mode (inverter) | Control mode |
+| Events | Event severity |
+| Max charging power | Charge/discharge reference power |
+| SoC Minimum | Modbus storage reserve |
+| Temperature | Internal temperature |
+| AC Module Temperature | AC module 1 temperature |
+| DC Module Temperature | DC module temperature (3) |
+| Battery Module Temperature | DC or battery module temperature |
 
 ### New entities
 
@@ -97,21 +121,20 @@ against the old texts (`is_state(..., "Auto")`,
 ## Coming from redpomodoro/fronius_modbus
 
 The last release of [redpomodoro/fronius_modbus](https://github.com/redpomodoro/fronius_modbus)
-is 0.1.9. The domain is the same, so the entry is taken over, but most of its
-entities are not migrated yet:
+is 0.1.9. The domain is the same, so the entry is taken over and its entities
+move along: they keep their entity ids and history, and the devices keep their
+area, name and automations.
 
-- Only the MPPT sensors keep their history. The other entities stay behind as
-  unavailable with their history, and new ones appear beside them, some with a
-  `_2` suffix. The inverter, battery and meter devices each show up twice.
-- Going through 0.3.x does not help: that step removes most of the old entities.
+- The four MPPT sensors get new entity ids (`mppt_module_0_dc_power`,
+  `mppt_module_0_lifetime_energy` and the same for module 1). Their statistics
+  move with them, but automations and dashboards that use the old ids need
+  updating.
+- `storage_power` has no successor and is removed. Use the separate charging
+  and discharging power sensors instead.
 - An entry from 0.1.9 has no web login. Home Assistant asks for one after the
   update; the entities that need it appear once you have logged in.
-
-Migrating these entities is tracked in
-[issue 155](https://github.com/callifo/fronius_modbus/issues/155). If you can
-wait for it, stay on your current version until then. If 0.1.9 no longer loads
-for you (`cannot import name 'unpack_bitstring'`), update now and remove the
-leftover entities by hand afterwards; take a Home Assistant backup first.
+- Update straight to this version. Going through 0.3.x removes most of the old
+  entities, and that cannot be repaired afterwards.
 
 ## Entries without a valid login
 
