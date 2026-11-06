@@ -73,7 +73,7 @@ entry reads them, also one without the web API:
 - the list of smart meters and where each one is installed, which the `Load`
   sensor needs.
 
-These come with the Web API poll; no extra request is made for them.
+These come with the Web API poll.
 
 An entry that has a role but no stored login yet, for example after a
 migration or when the token is missing, polls none of this until you log in

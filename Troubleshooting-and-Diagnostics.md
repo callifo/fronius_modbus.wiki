@@ -48,8 +48,8 @@ version. Follow it to enter the role's password again, or choose *Without the
 web API* to run the entry on Modbus alone. Until then the entities that need
 the login stay unavailable. An entry that starts without a valid token does not
 poll the inverter's web interface at all, so the component sensors, the
-events and the throttle reason's limit flags are missing too, and only the
-first smart meter is read.
+events, the energy management outputs and the throttle reason's limit flags
+are missing too, and only the first smart meter is read.
 
 ## Repair notices
 
