@@ -123,6 +123,8 @@ under the device's diagnostics.
 | Storage discharging voltage | Speicher-Entladespannung | sensor | V | Modbus 160 |  |  |
 | Grid status | Netzstatus | sensor | - | calculated: primary meter and Modbus 101/103 | see below | diagnostic |
 | Load | Hauslast | sensor | W | calculated: primary meter and Modbus 101/103 |  |  |
+| Energy management output 1 to 4 | Energiemanagement-Ausgang 1 bis 4 | sensor | - | Web interface (no login) | see below | diagnostic, disabled by default |
+| Energy management output 1 to 4 reason | Energiemanagement-Ausgang 1 bis 4 Grund | sensor | - | Web interface (no login) | see below | diagnostic, disabled by default |
 | Throttle reason | Drosselungsgrund | sensor | - | calculated: web interface flags and Modbus 101/103 | see below | diagnostic |
 | Web API Modbus control | Web-API-Modbus aktiv | sensor | - | Web API (any role) | see below | diagnostic |
 | Web API Modbus mode | Web-API-Modbus-Modus | sensor | - | Web API (any role) |  | diagnostic |
@@ -189,6 +191,8 @@ States (key and English text):
 - **Throttle control** (sensor): `disabled` Disabled, `enabled` Enabled
 - **Grid status** (sensor): `off_grid` Off grid, `off_grid_operating` Off grid operating, `on_grid` On grid, `on_grid_operating` On grid operating
 - **Throttle reason** (sensor): `none` Not throttled, `inverter_state` Inverter reports throttling, `ac_limit` AC limit, `feed_in_limit` Export limit, `several` Several reasons; no longer reported, kept for older history: `active_power_control` Active power control, `export_limit` AC limit
+- **Energy management output 1 to 4** (sensor): `on` On, `off` Off
+- **Energy management output 1 to 4 reason** (sensor): `not_configured` Not configured, `power_invalid` Power value invalid, `maximum_runtime_exceeded` Daily maximum runtime exceeded, `minimum_runtime_running` Minimum on-time still running, `power_below_threshold` Power below the threshold, `power_above_threshold` Power above the threshold, `target_runtime_not_reached` Target runtime not reached, `unknown` Unknown
 - **Web API Modbus control** (sensor): `disabled` Disabled, `enabled` Enabled
 - **Web API Modbus restriction** (sensor): `disabled` Disabled, `enabled` Enabled
 - **Grid valid** (sensor): `yes` Yes, `no` No
@@ -339,6 +343,7 @@ The meaning of each entity, with the register or field behind it. The controls a
 | Entity | Description |
 | ------ | ----------- |
 | Grid status | From the meter and the inverter frequency: `on_grid_operating` with both within 50 ± 0.2 Hz; `off_grid_operating` with the meter outside that band while the inverter runs at 45 to 55 Hz (in backup operation about 53 Hz was observed); `on_grid` while the inverter stands still (below 1 Hz) and the meter sees the grid; `off_grid` with both below 1 Hz. Any other combination is unknown. |
+| Energy management output 1 to 4<br>Energy management output 1 to 4 reason | From 1.4.0b3. Whether the relay the inverter's energy management switches is on, and why (`/api/status/emrs`). Off by default; enable the ones you use. |
 | Throttle reason | Why the inverter holds its output back right now; see [[Events and Throttling]]. |
 | Status<br>Vendor status | The SunSpec operating state (`St`) and the Fronius vendor state code (`StVnd`). |
 | Event severity | The Modbus event bits (`EvtVnd2`); the events themselves come from the web interface, see [[Events and Throttling]]. |

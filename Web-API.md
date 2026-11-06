@@ -69,6 +69,7 @@ entry reads them, also one without the web API:
   temperatures and more (see [[Entities]]);
 - the inverter's event log (see [[Events and Throttling]]);
 - the limit flags behind the throttle reason;
+- from 1.4.0b3, the state of the energy management outputs;
 - the list of smart meters and where each one is installed, which the `Load`
   sensor needs.
 
