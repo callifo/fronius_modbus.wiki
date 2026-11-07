@@ -134,7 +134,8 @@ area, name and automations.
 - An entry from 0.1.9 has no web login. Home Assistant asks for one after the
   update; the entities that need it appear once you have logged in.
 - Update straight to this version. Going through 0.3.x removes most of the old
-  entities, and that cannot be repaired afterwards.
+  entities, and they cannot be brought back afterwards. Only their history can
+  be copied, see below.
 
 **Do not uninstall the old repository.** The Marketplace removes the
 integration's configuration with it, and the update then has nothing to carry
@@ -144,6 +145,28 @@ hand, and restart. The Marketplace has no way yet to switch repositories, so it
 will not offer updates for this one
 ([discussion](https://github.com/orgs/home-assistant/discussions/5394)). If you
 still run HACS, removing the repository there keeps the entry.
+
+### If you already went through 0.3.x
+
+Many entities then have new entity ids, and their history stays under the old
+ones. [HA Merge Sensor History](https://github.com/mayerwin/HA-Merge-Sensor-History)
+copies it from an old id to a new one, so you do not have to edit the database
+yourself. Take a backup first, and run **Preview** before the import.
+
+The first part of an id comes from the device name and can differ between old
+and new, for example `battery_storage_` and `byd_battery_box_premium_hv_`. The
+tool's **Show deleted/disabled entities** lists your old ids. For sensors with
+statistics the rest of the id stays, with these exceptions:
+
+| Old id ends in | New id ends in |
+|---|---|
+| `primary_meter_1_...` | `meter_1_...` |
+| `mppt1_power` | `mppt_module_0_dc_power` |
+| `mppt1_lifetime_energy` | `mppt_module_0_lifetime_energy` |
+| `mppt2_power` | `mppt_module_1_dc_power` |
+| `mppt2_lifetime_energy` | `mppt_module_1_lifetime_energy` |
+| `temperature` | `inverter_temperature`, needs the web login |
+| `storage_power` | None, use `storage_charging_power` and `storage_discharging_power` |
 
 ## Entries without a valid login
 
