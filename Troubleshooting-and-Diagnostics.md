@@ -31,6 +31,7 @@
 | The SoC minimum must not exceed the SoC maximum. | Lower the minimum or raise the maximum first. |
 | The AC limit cannot be set: the inverter has not reported its maximum power yet. | Wait for a poll that reads model 121. |
 | This control needs the technician role. Choose it via Configure. | The export soft limit needs the technician role. |
+| Export limitation is switched off on the inverter. Switch on Power Control on its Export Limitation page first. | The export soft limit cannot be set while the inverter's export limitation is off; switch on *Power Control* in its web interface (from 1.4.0b3). |
 | The Fronius Web API rejected the login. Log in again when Home Assistant asks for it on the integration. | Follow *Reauthentication required* on the integration. |
 | The storage mode is set to Charge from Grid, but … | The mode is set, but grid charging could not be allowed in the inverter's battery configuration; allow it there, or log in again (see [Battery Control](Battery-Control#charging-from-the-grid)). |
 | The Modbus storage reserve is set, but the inverter's web interface did not take it as SoC minimum; the two minimums now differ | Set one of the two minimums again (see [Battery Control](Battery-Control#two-minimum-soc-values)). |

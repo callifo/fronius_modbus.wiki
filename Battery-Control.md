@@ -271,7 +271,7 @@ but grid charging is not allowed.
 | Power factor control | Switches the fixed power factor control on or off (`OutPFSet_Ena`). |
 | Power factor | The fixed power factor (`OutPFSet`), `-1.0` to `1.0`. Negative values are over-excited, positive values are under-excited. |
 | Inverter connection | Connects the inverter to the grid or disconnects it over Modbus (`Conn`). |
-| Export soft limit | The soft export limit in watts, over the Web API; a number to set it and a sensor that shows it. Needs the technician role. Setting a value also switches the inverter's soft limit on; switch it off in the inverter's web interface. While it is off, both show unknown. |
+| Export soft limit | The soft export limit in watts, over the Web API; a number to set it and a sensor that shows it. Needs the technician role. Setting a value also switches the inverter's soft limit on; switch it off in the inverter's web interface. While it is off, both show unknown. From 1.4.0b3, the number is unavailable while export limitation is switched off on the inverter (*Power Control* on its Export Limitation page): the soft limit has no effect then, and firmware 1.41 refuses it. |
 | Solar API | Switches the inverter's Solar API v1 on or off over the Web API; diagnostic. Switching it off also clears the inverter's option to switch the Solar API on for devices it discovers, and switching it on leaves that option off. |
 | Reset Modbus Control | Sends the inverter's Modbus reset command over the Web API; diagnostic. |
 

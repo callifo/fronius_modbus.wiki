@@ -53,7 +53,8 @@ so an entry that takes the host until then stops the setup there.
   [Battery Control](Battery-Control#charging-from-the-grid)).
 - The `Solar API` switch and the `Reset Modbus Control` button.
 - The export soft limit, a number and a sensor. They work with the technician
-  role; with the customer role they exist but stay unavailable.
+  role; with the customer role they exist but stay unavailable. From 1.4.0b3,
+  the number is also unavailable while *Power Control* is off on the inverter.
 - The Modbus service settings as diagnostic sensors.
 - A repair notice on firmware below 1.40.7-1 with the Solar API switched on,
   which offers to switch the Solar API off (see

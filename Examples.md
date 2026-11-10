@@ -8,7 +8,9 @@
 - **Negative prices or an export cap:** limit the inverter's output with
   `AC limit enable` and `AC limit rate`, or, with the technician role, only
   the feed-in with the export soft limit. Setting the export soft limit also
-  switches it on; switch it off in the inverter's web interface.
+  switches it on; switch it off in the inverter's web interface. It needs
+  export limitation switched on in the inverter (*Power Control* on its
+  Export Limitation page).
 - **Keeping energy for later:** hold the battery for the evening or for backup
   power with `Block Discharging`, the `Modbus storage reserve` (it applies in a
   Modbus storage mode, not in `Auto`), or the `Backup reserve` of the
