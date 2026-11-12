@@ -138,13 +138,34 @@ area, name and automations.
   be copied, see below.
 
 **Do not uninstall the old repository.** The Marketplace removes the
-integration's configuration with it, and the update then has nothing to carry
-over. Instead, take a backup, replace the folder
+integration's configuration with it. From 1.4.0b3 a new setup brings the
+entities back, but not the devices, see
+[If you already deleted 0.1.9](#if-you-already-deleted-019). Instead, take a backup, replace the folder
 `config/custom_components/fronius_modbus` with the one from this release by
 hand, and restart. The Marketplace has no way yet to switch repositories, so it
 will not offer updates for this one
 ([discussion](https://github.com/orgs/home-assistant/discussions/5394)). If you
 still run HACS, removing the repository there keeps the entry.
+
+### If you already deleted 0.1.9
+
+From 1.4.0b3, setting the inverter up again takes over what the deleted 0.1.9
+entry left behind. This works only for the first setup, and only while there is
+no other entry of this integration. An entry that is already set up takes
+nothing over later, even after an update. Do it within 30 days: Home Assistant
+may remove what was left behind after that.
+
+- The entities keep their entity ids, names, areas and history. As in the
+  update above, the four MPPT sensors get new entity ids, and `storage_power`
+  is removed.
+- The devices usually start new. Set their names and areas again, and update
+  automations that use them. Deleting 0.1.9 does not finish cleanly, and Home
+  Assistant then removes its devices for good.
+- If it is unclear which smart meter 0.1.9 read, for example with two meters,
+  the meter's entities are not taken over.
+- After a restart Home Assistant may bring the deleted 0.1.9 entry back. Then
+  it is updated as described above, and there is nothing more to do. Setting
+  the inverter up again stops with *already configured*.
 
 ### If you already went through 0.3.x
 

@@ -100,6 +100,8 @@ else is installed.
 - It only reads: of the command endpoints it calls the login alone, and over
   Modbus it only reads registers. A device without the GEN24 web interface,
   such as a Datamanager, still gets its Solar API and Modbus read.
+- On a Datamanager (SnapINverter) it offers its `admin` or `service` login
+  instead, and then also reads its settings, such as the export limit.
 - Meters are looked for at units 200 to 209; for another meter offset, start
   `inverter_dump.bat <address> -FirstMeterUnit <offset>`.
 - To look for a meter on every Modbus unit, start
