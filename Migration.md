@@ -91,6 +91,9 @@ against the old texts (`is_state(..., "Auto")`,
 - `PV charge limit` and `Discharge limit` convert watts with `WChaMax`, the
   reference Fronius documents, instead of the battery's nameplate rating. If
   the two differ, check the values your automations set.
+- `Target feed in` and `Export soft limit` go up to the inverter's rated power
+  (`WMax`); the earlier integration stopped at a fixed ±20000 W and 15000 W.
+  On a smaller inverter, a higher value your automations set is refused.
 
 ### New names
 
