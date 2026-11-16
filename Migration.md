@@ -80,7 +80,8 @@ against the old texts (`is_state(..., "Auto")`,
   alongside TCP. The earlier integration wrote a fixed block that moved both
   RS485 ports to master and turned RTU served alongside TCP into TCP alone.
   It also switched the SunSpec model type from `float` to `int + SF` without
-  asking. The setup now asks first (see [[Installation and Setup]]).
+  asking. The setup now asks first while the inverter's Modbus is on (see
+  [[Installation and Setup]]).
 - The stored Web API token is readable by Home Assistant only, and deleted
   once no entry uses its host and role. The earlier integration left it
   readable for other users of the system.
@@ -128,7 +129,7 @@ working:
 - Component sensors from the inverter's web interface: module temperatures,
   fans, per-phase AC power, output power limit, grid validity, feed-in point
   voltages, operating time, power stage firmware, battery state of health and
-  more. Most of them are off by default.
+  more. Some of them are off by default.
 - The per-phase import and export energy of the smart meter, off by default.
 - The state of the energy management outputs, off by default.
 - `Throttle reason`, `Web API SoC mode`, `SoC Minimum (Web API)`, and the
