@@ -54,6 +54,12 @@ against the old texts (`is_state(..., "Auto")`,
   genuine counter reset after three readings that agree; the earlier
   integration refuses every lower value for good.
 - A control set to the value the inverter already holds writes nothing.
+- The meter is read right after the inverter, so a load step between the two
+  reads no longer shows in `Load` as a spike (see [[How Data Updates]]).
+- If the inverter does not answer when Home Assistant starts, Home Assistant
+  tries the setup again until it answers. The earlier integration gave up.
+- A device the inverter no longer reports, such as a removed meter, can be
+  deleted on its device page.
 - `Load` can be negative: with other generation behind the grid meter that the
   inverter does not see, it is the household's consumption minus that
   generation. Up to 0.3.3 it stopped at 0 W.
@@ -73,8 +79,12 @@ against the old texts (`is_state(..., "Auto")`,
 - Enabling Modbus TCP keeps the RS485 ports' roles and Modbus RTU served
   alongside TCP. The earlier integration wrote a fixed block that moved both
   RS485 ports to master and turned RTU served alongside TCP into TCP alone.
+  It also switched the SunSpec model type from `float` to `int + SF` without
+  asking. The setup now asks first (see [[Installation and Setup]]).
 - The stored Web API token is readable by Home Assistant only, and deleted
-  once no entry uses its host and role.
+  once no entry uses its host and role. The earlier integration left it
+  readable for other users of the system.
+- Log lines no longer name the inverter's address.
 - The Web API login is optional (see [[Web API]]).
 - The inverter is discovered over mDNS, and an entry set up by IPv4 address
   follows it to a new address.
@@ -91,9 +101,10 @@ against the old texts (`is_state(..., "Auto")`,
 - `PV charge limit` and `Discharge limit` convert watts with `WChaMax`, the
   reference Fronius documents, instead of the battery's nameplate rating. If
   the two differ, check the values your automations set.
-- `Target feed in` and `Export soft limit` go up to the inverter's rated power
-  (`WMax`); the earlier integration stopped at a fixed ±20000 W and 15000 W.
-  On a smaller inverter, a higher value your automations set is refused.
+- `Target feed in` and `Export soft limit` have no fixed bound any more; the
+  earlier integration stopped at ±20000 W and 15000 W. While the inverter's
+  hard limit or protection limit is switched on, the soft limit goes up to that
+  value, as the inverter requires.
 
 ### New names
 
@@ -115,8 +126,11 @@ working:
 ### New entities
 
 - Component sensors from the inverter's web interface: module temperatures,
-  fans, per-phase AC power, output power limit, grid validity, battery state
-  of health and more.
+  fans, per-phase AC power, output power limit, grid validity, feed-in point
+  voltages, operating time, power stage firmware, battery state of health and
+  more. Most of them are off by default.
+- The per-phase import and export energy of the smart meter, off by default.
+- The state of the energy management outputs, off by default.
 - `Throttle reason`, `Web API SoC mode`, `SoC Minimum (Web API)`, and the
   inverter's events (see [[Events and Throttling]]).
 - A diagnostics download with the raw SunSpec register map.

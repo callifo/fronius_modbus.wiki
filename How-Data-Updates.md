@@ -54,6 +54,10 @@ The integration reloads its entry on its own when:
   when it stops answering and once when it answers again.
 - After three Modbus timeouts in a row the connection is closed and opened
   again.
+- If the inverter does not answer over Modbus when Home Assistant starts, the
+  entry shows *Failed setup, will retry*. Home Assistant tries again, first
+  after a few seconds, then at longer intervals up to every 10 minutes, until
+  the inverter answers.
 - An energy total ignores a drop and an implausible jump, but accepts a
   genuine counter reset, such as a replaced meter, after three readings that
   agree.

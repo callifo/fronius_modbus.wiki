@@ -205,7 +205,7 @@ States (key and English text):
 |---|---|---|---|---|---|---|
 | AC limit rate | AC-Leistungsbegrenzung | number | W | Modbus 123 | 0 to `WMax`, step 10 |  |
 | Power factor | Leistungsfaktor | number | - | Modbus 123 | -1 to 1, step 0.001 |  |
-| Export soft limit | Weiche Einspeisebegrenzung | number | W | Web API (technician role) | 0 to `WMax`, step 10 |  |
+| Export soft limit | Weiche Einspeisebegrenzung | number | W | Web API (technician role) | 0 to the inverter's hard or protection limit, step 10 | Up to 1000000 W while neither limit is switched on. |
 | AC limit enable | AC-Leistungsbegrenzung aktivieren | select | - | Modbus 123 | see below |  |
 | Inverter connection | Wechselrichterverbindung | select | - | Modbus 123 | see below |  |
 | Power factor control | Leistungsfaktor-Steuerung | select | - | Modbus 123 | see below |  |
@@ -273,7 +273,7 @@ States (key and English text):
 | Backup reserve | Notstromreserve | number | % | Web API (any role) | 5 to 100, step 1 |  |
 | SoC Maximum | Maximaler SoC | number | % | Web API (any role) | 0 to 100, step 1 |  |
 | SoC Minimum (Web API) | SoC-Minimum (Web-API) | number | % | Web API (any role) | 5 to 100, step 1 |  |
-| Target feed in | Ziel-Einspeisung | number | W | Web API (any role) | -`WMax` to `WMax`, step 10 |  |
+| Target feed in | Ziel-Einspeisung | number | W | Web API (any role) | -1000000 to 1000000, step 10 |  |
 | Storage Control Mode | Speicher-Steuermodus | select | - | Modbus 124 | see below |  |
 | Self-consumption optimisation | Eigenverbrauchs-Optimierung | select | - | Web API (any role) | see below |  |
 | Web API SoC mode | Web-API-SoC-Modus | select | - | Web API (any role) | see below |  |
