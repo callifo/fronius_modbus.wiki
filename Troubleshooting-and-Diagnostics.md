@@ -40,6 +40,18 @@
 | The value was refused: … | The inverter or the integration refused the value; the text after the colon says why. |
 | The value must be between … and …. / The value must be a whole number. | Enter a value inside the range, as a whole number where asked. |
 
+## When the entry does not start
+
+If the inverter does not answer when Home Assistant starts, the entry shows
+*Failed setup, will retry* with one of these reasons. Home Assistant tries
+again on its own (see [[How Data Updates]]).
+
+| Reason | What to do |
+|---|---|
+| Modbus communication with the inverter failed: … | The inverter did not answer over Modbus, or refused. Check that it is on and reachable, and that Modbus TCP is switched on (see [[Installation and Setup]]). |
+| No part of the inverter answered over Modbus. | As above. |
+| The inverter's SunSpec register map changed, so the entry is reloaded: … | Usually after a firmware update. Nothing to do. |
+
 ## Reauthentication
 
 Home Assistant shows *Reauthentication required* on the integration when an
