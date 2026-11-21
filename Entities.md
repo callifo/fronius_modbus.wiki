@@ -1,14 +1,14 @@
 # Entities
 
 Every entity the integration can create, with where its value comes from. The
-tables list 169 entities - 107 on the inverter, 40 on the
+tables list 177 entities - 115 on the inverter, 40 on the
 battery storage and 22 on the smart meter - for a three-phase inverter
 with a battery, one PV string, one three-phase smart meter, a Web API login
 with the `technician` role and every value the inverter's web interface can
 report. Each further PV string adds the four *MPPT module N* sensors again,
 and no inverter reports every component value, so a real installation has a
-different count. The tables are generated from the integration's own entity
-tables, so they match the code of the release they were built from.
+different count. The rows *Energy management output 1 to 4* and *1 to 4
+reason* stand for four entities each.
 
 ## Which entities your inverter gets
 
@@ -179,8 +179,9 @@ under the device's diagnostics.
 States (key and English text):
 
 - **Status** (sensor): `off` Off, `sleeping` Sleeping, `starting` Starting, `normal` Normal, `throttled` Throttled, `shutdown` Shutdown, `fault` Fault, `standby` Standby
-- **Vendor status** (sensor): `off` Off, `sleeping` Sleeping, `starting` Starting, `normal` Normal, `throttled` Throttled, `shutdown` Shutdown, `fault` Fault, `standby` Standby, `no_solarnet` No solarnet, `no_inverter_communication` No inverter communication, `overcurrent_solarnet` Overcurrent solarnet, `firmware_updating` Firmware updating, `acfi_event` ACFI event
-- **Control mode** (sensor): `normal` Normal, `power_reduction` Power reduction, `constant_reactive_power` Constant reactive power, `constant_power_factor` Constant power factor, `power_reduction_constant_reactive_power` Power reduction,Constant reactive power, `power_reduction_constant_power_factor` Power reduction,Constant power factor, `constant_reactive_power_constant_power_factor` Constant reactive power,Constant power factor, `power_reduction_constant_reactive_power_constant_power_factor` Power reduction,Constant reactive power,Constant power factor
+- **Vendor status** (sensor): `off` Off, `sleeping` Sleeping, `starting` Starting, `normal` Normal, `throttled` Throttled, `shutdown` Shutdown, `fault` Fault, `standby` Standby, `no_solarnet` No SolarNet, `no_inverter_communication` No inverter communication, `overcurrent_solarnet` Overcurrent SolarNet, `firmware_updating` Firmware updating, `acfi_event` AFCI event
+- **Control mode** (sensor): `normal` Normal, `power_reduction` Power reduction, `constant_reactive_power` Constant reactive power, `constant_power_factor` Constant power factor, `power_reduction_constant_reactive_power` Power reduction, constant reactive power, `power_reduction_constant_power_factor` Power reduction, constant power factor, `constant_reactive_power_constant_power_factor` Constant reactive power, constant power factor, `power_reduction_constant_reactive_power_constant_power_factor` Power reduction, constant reactive power, constant power factor
+- **Event severity** (sensor): `none` None, `error` Error, `warning` Warning, `info` Information, `error_warning` Error, warning, `error_info` Error, information, `warning_info` Warning, information, `error_warning_info` Error, warning, information
 - **Electrical connection** (sensor): `disconnected` Disconnected, `connected` Connected
 - **PV connection** (sensor): `disconnected` Disconnected, `connected` Connected, `available` Available, `operating` Operating
 - **Storage connection** (sensor): `disconnected` Disconnected, `connected` Connected, `available` Available, `operating` Operating

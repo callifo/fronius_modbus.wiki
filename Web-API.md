@@ -99,8 +99,9 @@ only.
   changed on the inverter, Home Assistant asks for a new login on the
   integration (*Reauthentication required*). Enter the role's password again,
   or choose *Without the web API*. Until then the entities that need the login
-  stay, unavailable. An entry that starts without a valid token does not poll
-  the web interface at all until then (see above).
+  stay, unavailable. The endpoints that need no login keep updating until the
+  next restart. An entry that starts without a stored token does not poll the
+  web interface at all until then (see above).
 
 ## Without the web API
 
