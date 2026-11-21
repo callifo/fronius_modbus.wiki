@@ -97,6 +97,14 @@ Verto or Tauro is set up, with a warning in the log that it is untested.
 | Restrict control to allowed hosts and allow this Home Assistant | Switches *Restrict Control* on. If it was on, Home Assistant's address is added to the hosts already allowed. If it was off, every host could control the inverter, and Home Assistant's address becomes the only allowed one: add any other device that controls the inverter over Modbus, such as an energy manager, in the inverter's web interface. |
 | Lift the restriction | Switches *Restrict Control* off: every host may control the inverter over Modbus. It stays off until you choose otherwise. |
 
+Before it writes *allow this Home Assistant*, the setup shows the address it
+will allow and lets you change it. That is the address Home Assistant reaches
+the inverter from. If Home Assistant runs behind NAT, for example in a Docker
+container on a bridge network or in a virtual machine with NAT, the inverter
+sees the address of the computer it runs on: enter that one. A wrong address
+blocks Modbus control from Home Assistant and, if the restriction was off
+before, from every other device too.
+
 Reading over Modbus stays open to every host either way. Without the web API
 nothing is written, so the choice has no effect.
 
