@@ -114,7 +114,8 @@ else is installed.
   such as a Datamanager, still gets its Solar API and Modbus read.
 - On a Datamanager (SnapINverter) it offers its `admin` or `service` login
   instead, and then also reads its settings, such as the export limit.
-- Meters are looked for at units 200 to 209; for another meter offset, start
+- Meters are looked for at units 200 to 209, and on a Datamanager also at
+  unit 240, where its meter usually answers. For another meter offset, start
   `inverter_dump.bat <address> -FirstMeterUnit <offset>`.
 - To look for a meter on every Modbus unit, start
   `inverter_dump.bat <address> -AllUnits`. This can take several minutes.
