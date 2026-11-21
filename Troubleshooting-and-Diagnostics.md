@@ -117,8 +117,9 @@ else is installed.
 - Meters are looked for at units 200 to 209, and on a Datamanager also at
   unit 240, where its meter usually answers. For another meter offset, start
   `inverter_dump.bat <address> -FirstMeterUnit <offset>`.
-- To look for a meter on every Modbus unit, start
-  `inverter_dump.bat <address> -AllUnits`. This can take several minutes.
+- If no meter answers there, it looks at every Modbus unit, which can take
+  several minutes. To do that even when a meter answers, start
+  `inverter_dump.bat <address> -AllUnits`.
 - By default serial numbers, IP and MAC addresses, host and system names are
   replaced with `<redacted>`, and the serial number in the SunSpec registers
   with zeros. Still look through the file before you share it.
