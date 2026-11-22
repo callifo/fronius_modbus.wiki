@@ -10,7 +10,7 @@
 | A password is required for the selected Web API role. | No password was entered and no stored token exists for this host and role. |
 | Another entry already uses this host. | One entry per inverter. |
 | Unsupported hardware. See logs. | The device's SunSpec common model does not name Fronius as the manufacturer. |
-| Could not determine the Home Assistant IP. | The Modbus IP restriction choice *Restrict control to allowed hosts and allow this Home Assistant* needs the address Home Assistant reaches the inverter from, and it could not be found. |
+| Enter the IPv4 address of a device on your network, for example 192.168.1.20. | The address to allow is no IPv4 address, or one no device sends from, such as 127.0.0.1 or 255.255.255.255. |
 | Minimum update interval is 5 seconds. | The Modbus update interval is below 5 s. |
 | The grid meter power interval must be shorter than the update interval, or 0. | The grid meter power interval is set, but not below the update interval. |
 | Only an inverter announced with an IPv4 address can be added from discovery. | Add an inverter that announces an IPv6 address only by hand, with its IPv4 address. |

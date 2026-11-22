@@ -106,6 +106,11 @@ sees the address of the computer it runs on: enter that one. A wrong address
 blocks Modbus control from Home Assistant and, if the restriction was off
 before, from every other device too.
 
+To change an address the inverter allows already, tick *Change the allowed
+address* in the setup, Configure or Reconfigure. An earlier version allowed
+Home Assistant's own address without asking. Behind NAT that is the wrong one,
+and Modbus control stays blocked until you enter the right one this way.
+
 Reading over Modbus stays open to every host either way. Without the web API
 nothing is written, so the choice has no effect.
 
