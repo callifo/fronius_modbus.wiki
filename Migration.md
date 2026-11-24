@@ -139,14 +139,16 @@ working:
 ## Coming from redpomodoro/fronius_modbus
 
 The last release of [redpomodoro/fronius_modbus](https://github.com/redpomodoro/fronius_modbus)
-is 0.1.9. The domain is the same, so the entry is taken over and its entities
+is 0.1.9. Since November 2026 the HACS catalog lists this integration in its
+place. The domain is the same, so the entry is taken over and its entities
 move along: they keep their entity ids and history, and the devices keep their
 area, name and automations.
 
 - The four MPPT sensors get new entity ids (`mppt_module_0_dc_power`,
-  `mppt_module_0_lifetime_energy` and the same for module 1). Their statistics
-  move with them, but automations and dashboards that use the old ids need
-  updating.
+  `mppt_module_0_lifetime_energy` and the same for module 1). If you renamed
+  the inverter device, the four storage charging and discharging sensors get
+  new ids too. Their statistics move with them, but automations and dashboards
+  that use the old ids need updating.
 - `storage_power` has no successor and is removed. Use the separate charging
   and discharging power sensors instead.
 - An entry from 0.1.9 has no web login. Home Assistant asks for one after the
@@ -155,15 +157,29 @@ area, name and automations.
   entities, and they cannot be brought back afterwards. Only their history can
   be copied, see below.
 
-**Do not uninstall the old repository.** The Marketplace removes the
-integration's configuration with it. From 1.4.0b3 a new setup brings the
-entities back, but not the devices, see
-[If you already deleted 0.1.9](#if-you-already-deleted-019). Instead, take a backup, replace the folder
-`config/custom_components/fronius_modbus` with the one from this release by
-hand, and restart. The Marketplace has no way yet to switch repositories, so it
-will not offer updates for this one
-([discussion](https://github.com/orgs/home-assistant/discussions/5394)). If you
-still run HACS, removing the repository there keeps the entry.
+### Switch to this repository
+
+Home Assistant 2026.11 and later shows the repair *Repository removed from the
+catalog* and asks you to uninstall redpomodoro/fronius_modbus. **Do not
+uninstall it, and do not delete the integration under Devices & services.**
+Deleting it can lose entities and history. Do this instead:
+
+1. Take a backup.
+2. Delete only the folder `config/custom_components/fronius_modbus`, for
+   example with a file editor, Samba or SSH. Home Assistant can keep running.
+3. Restart Home Assistant. The repair is gone. The integration does not load
+   yet. Leave it as it is.
+4. In the Marketplace, search for *Fronius Modbus* (callifo/fronius_modbus) and
+   download it.
+5. Restart Home Assistant. The entry is updated, and updates come from the
+   Marketplace from now on.
+
+If you replaced the folder by hand earlier, the Marketplace still counts it as
+redpomodoro's and offers no updates. The same five steps fix that.
+
+With HACS on Home Assistant 2026.9 or 2026.10, remove the old repository in
+HACS first, then download this one, then restart. HACS deletes the shared
+folder when it removes a repository, so the other order deletes the new files.
 
 ### If you already deleted 0.1.9
 
@@ -176,14 +192,15 @@ may remove what was left behind after that.
 - The entities keep their entity ids, names, areas and history. As in the
   update above, the four MPPT sensors get new entity ids, and `storage_power`
   is removed.
-- The devices usually start new. Set their names and areas again, and update
-  automations that use them. Deleting 0.1.9 does not finish cleanly, and Home
-  Assistant then removes its devices for good.
+- The devices can start new: where 0.1.9 could not be loaded any more, as on
+  Home Assistant 2026.7 and later, deleting it does not finish cleanly. Set
+  their names and areas again, and update automations that use them.
 - If it is unclear which smart meter 0.1.9 read, for example with two meters,
   the meter's entities are not taken over.
-- After a restart Home Assistant may bring the deleted 0.1.9 entry back. Then
-  it is updated as described above, and there is nothing more to do. Setting
-  the inverter up again stops with *already configured*.
+- After a restart Home Assistant may bring the deleted 0.1.9 entry back, and
+  setting the inverter up again stops with *already configured*. If you
+  uninstalled the old repository in between, up to 1.4.1 its entities are then
+  new, without their history.
 
 ### If you already went through 0.3.x
 

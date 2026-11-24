@@ -26,10 +26,10 @@ never expose port 502 to the internet.
 **Minimum Home Assistant version: 2026.9.0.** The integration borrows its
 Modbus connection from Home Assistant's own `modbus` integration.
 
-**HACS:** in HACS, open the menu (three dots, top right) → *Custom
-repositories*, add `https://github.com/callifo/fronius_modbus` with the type
-*Integration*, open the repository in HACS, download it and restart Home
-Assistant.
+**Marketplace or HACS:** search for *Fronius Modbus* (callifo/fronius_modbus),
+download it and restart Home Assistant. If redpomodoro/fronius_modbus is
+installed, read
+[Switch to this repository](Migration#switch-to-this-repository) first.
 
 **Manual:** copy `custom_components/fronius_modbus/` into the
 `custom_components/` directory of your Home Assistant configuration and
@@ -130,4 +130,4 @@ need the login; their history stays (see [[Web API]]).
    SunSpec model type, *Allow Control*, *Restrict Control*, port and
    addresses) stay as they are; change them in the inverter's web interface if
    you no longer need them.
-5. For a HACS installation, remove the integration in HACS as well.
+5. If you installed it from the Marketplace or HACS, uninstall it there as well.
