@@ -34,7 +34,8 @@ change resets its rates.
 | Block Charging | `block_charging` | The battery only discharges and does not charge from PV. The discharge limit is set to the maximum. |
 
 The entity state and the `select.select_option` value are the keys; the mode
-names are the display texts.
+names are the display texts. While the inverter's storage registers cannot be
+read, the select is unavailable.
 
 Selecting a grid mode again keeps its grid power while the inverter still
 holds the mode; otherwise it starts at 0 W again.
@@ -235,6 +236,12 @@ If that window cannot be read, nothing is written, so the reserve cannot be
 changed while the Web API does not answer. If the Web API refuses the minimum
 after Modbus took it, the error says so: the two minimums then differ until
 one of them is set again.
+
+From 1.4.2 a new reserve is also refused while the SoC mode is unknown: without
+a valid web login, before the SoC mode was read, or when the inverter reports
+none that can be used. Log in again when Home Assistant asks for it, or try
+again once the web interface answers. An entry set up without the Web API is
+not affected.
 
 In practice: if you only use the inverter's own battery management (storage
 mode `Auto`), set `Web API SoC mode` to *Manual* and use `SoC Minimum (Web API)`
