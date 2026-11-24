@@ -199,8 +199,9 @@ may remove what was left behind after that.
   the meter's entities are not taken over.
 - After a restart Home Assistant may bring the deleted 0.1.9 entry back, and
   setting the inverter up again stops with *already configured*. If you
-  uninstalled the old repository in between, up to 1.4.1 its entities are then
-  new, without their history.
+  uninstalled the old repository in between, its entities are gone. From 1.4.2
+  they come back with their history, also beside another entry, unless the
+  entry was already set up with an earlier 1.x version.
 
 ### If you already went through 0.3.x
 
