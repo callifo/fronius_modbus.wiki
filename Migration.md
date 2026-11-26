@@ -149,6 +149,10 @@ area, name and automations.
   the inverter device, the four storage charging and discharging sensors get
   new ids too. Their statistics move with them, but automations and dashboards
   that use the old ids need updating.
+- These new ids are made from the sensor names in Home Assistant's language.
+  On a German system, for example, they read
+  `mppt_modul_0_dc_leistung`, and the four storage sensors get new ids as well
+  (`speicher_ladeleistung` and the like).
 - `storage_power` has no successor and is removed. Use the separate charging
   and discharging power sensors instead.
 - An entry from 0.1.9 has no web login. Home Assistant asks for one after the
@@ -190,8 +194,8 @@ nothing over later, even after an update. Do it within 30 days: Home Assistant
 may remove what was left behind after that.
 
 - The entities keep their entity ids, names, areas and history. As in the
-  update above, the four MPPT sensors get new entity ids, and `storage_power`
-  is removed.
+  update above, the MPPT sensors get new entity ids, in Home Assistant's
+  language, and `storage_power` is removed.
 - The devices can start new: where 0.1.9 could not be loaded any more, as on
   Home Assistant 2026.7 and later, deleting it does not finish cleanly. Set
   their names and areas again, and update automations that use them.

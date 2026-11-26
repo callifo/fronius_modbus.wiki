@@ -40,6 +40,21 @@ read, the select is unavailable.
 Selecting a grid mode again keeps its grid power while the inverter still
 holds the mode; otherwise it starts at 0 W again.
 
+An automation that sets a limit when the mode changes should not run when the
+entry reloads or Home Assistant starts. Every entity is `unavailable` for a
+moment then, and the controls come back one after another, so the limit may
+not be there yet when the mode is. Leave out the change from `unavailable`:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: select.storage_control_mode  # your entity id
+    to: pv_charge_limit
+    not_from:
+      - unavailable
+      - unknown
+```
+
 ### Which control each mode uses
 
 | Mode | PV charge limit | Discharge limit | Grid charge power | Grid discharge power | Modbus storage reserve |

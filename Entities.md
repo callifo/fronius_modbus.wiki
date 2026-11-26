@@ -49,10 +49,11 @@ under the device's diagnostics.
 ## Reading the tables
 
 - **Name** and **German name** are the names Home Assistant shows in English
-  and German. The entity ID follows from the device name and the English
-  name on a new installation, for example
-  `sensor.fronius_symo_gen24_10_0_ac_power`; an entry migrated from an
-  earlier integration keeps the entity IDs it had. Take yours from
+  and German. On a new installation the entity ID follows from the device
+  name and the name in Home Assistant's language, for example
+  `sensor.fronius_symo_gen24_10_0_ac_power` in English and
+  `sensor.fronius_symo_gen24_10_0_ac_wirkleistung` in German; an entry migrated
+  from an earlier integration keeps the entity IDs it had. Take yours from
   *Settings → Devices & services → Entities*.
 - **Source** is the SunSpec model a Modbus value is read from (*Modbus 124* is
   the storage model, *Modbus 201-204* the meter models), or the web side:
