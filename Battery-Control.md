@@ -128,10 +128,20 @@ mode: `PV Charge Limit` at 0 W and
 `Discharge Limit` or `Charge from Grid` at 0 W and `Block Discharging`. Such an
 image keeps the chosen mode while it holds what Home Assistant wrote; when
 another controller sets the rate to 0 W (evcc's hold charge after a PV charge
-limit), the select follows the registers. After a restart Home Assistant has
-written nothing yet, so such an image shows as the block mode. A mode written
-from Home Assistant that the inverter does not take is shown as written for a
-few polls, then the inverter's mode wins, with a warning in the log.
+limit), the select follows the registers.
+
+Across a restart of Home Assistant or a reload of the entry, such a mode is
+kept once a poll has shown the inverter holding it. After the restart it stays
+only while the inverter still holds exactly the same values. As soon as the
+inverter shows any change, or Home Assistant writes again, the registers decide
+as usual. A mode chosen just before the restart, before the next poll, is not
+kept. Up to 1.4.2 nothing was kept, so after the update select such a mode
+once more. A small limit instead of 0 W, such as 10 W, never reads like a
+block mode and needs none of this.
+
+A mode written from Home Assistant that the inverter does not take is shown as
+written for a few polls, then the inverter's mode wins, with a warning in the
+log.
 
 ### With evcc
 
@@ -177,9 +187,13 @@ integration shows them as these storage modes:
 - **Curtailment.** evcc's curtail writes the inverter's AC limit (`WMaxLimPct`,
   `WMaxLim_Ena`); `AC limit rate` and `AC limit enable` show what evcc set, and a
   value set there replaces evcc's until it writes again.
-- **After a restart** Home Assistant has written nothing yet, so the mode comes
-  from the registers alone: evcc's holdcharge and your own `PV Charge Limit` at
-  0 W then both show as `Block Charging`.
+- **After a restart** your own `PV Charge Limit` at 0 W stays while the
+  inverter still holds its values. evcc's holdcharge set while Home Assistant
+  was stopped shows as `Block Charging` when your mode held other values, for
+  example a `PV Charge Limit` above 0 W. After your own `PV Charge Limit` at
+  0 W, holdcharge leaves exactly the same registers; the inverter cannot tell
+  the two apart, so `PV Charge Limit` stays. If evcc also controls the battery,
+  use a small limit such as 10 W instead of 0 W.
 - **evcc sets no timeout.** The inverter keeps evcc's last mode when evcc stops,
   until another writer changes it.
 
