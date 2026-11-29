@@ -8,6 +8,12 @@
 | Failed to connect | With a Web API role: the inverter did not answer, over Modbus or its web interface, or the login could not be made. Check the host and that the inverter is on. |
 | Login failed for the selected Web API role. | The inverter refused the password of the selected role. Use the local `customer` or `technician` password, not the Solar.web login (see [[Web API]]). In one reported case, a correct password was refused until the inverter had been restarted. If nothing else helps, this may be worth a try. |
 | A password is required for the selected Web API role. | No password was entered and no stored token exists for this host and role. |
+| This is a Datamanager or Hybridmanager (SnapINverter, Symo Hybrid). The customer login opens nothing there. … | Choose *Technician* with the password of the Datamanager's `service` login, or *Without the web API* (see [On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter)). |
+| Another entry of this Datamanager reads what its inverters share (meters, site totals, export limit), so only that entry can log in as Technician. … | Set this inverter up without the web API. |
+| This Datamanager answers, but has no page for the export limit. … | Its firmware may not offer the export limit. Choose *Without the web API*. |
+| Enter the number of the inverter, 00 to 99. | The number is set in the inverter's menu. |
+| No inverter with this number answered over Modbus. … | Check the number in the inverter's menu and that Modbus TCP is on with `int+SF`. An inverter can be asleep at night; try again when it produces. |
+| The switch to int + SF was not confirmed, so the model type the Datamanager uses now is unknown. … | Check the model type on the Datamanager's web page, under *Modbus*, and set `int+SF` there, or try again. |
 | Another entry already uses this host. | One entry per inverter. |
 | Unsupported hardware. See logs. | The device's SunSpec common model does not name Fronius as the manufacturer. |
 | Enter the IPv4 address of a device on your network, for example 192.168.1.20. | The address to allow is no IPv4 address, or one no device sends from, such as 127.0.0.1 or 255.255.255.255. |
@@ -37,6 +43,8 @@
 | The Modbus storage reserve is set, but the inverter's web interface did not take it as SoC minimum; the two minimums now differ | Set one of the two minimums again (see [Battery Control](Battery-Control#two-minimum-soc-values)). |
 | The inverter's web interface did not answer. | Check that the inverter is on and reachable. |
 | The inverter's storage settings could not be read to confirm the storage mode kept across the restart. Try again. | Try again once the inverter answers, or select the storage mode again (see [Battery Control](Battery-Control#storage-control-modes)). |
+| The Datamanager did not confirm the new export limit. It may hold the old or the new value: check its web page. | Check the soft limit on the Datamanager's web page and set it again if needed. |
+| The export limit settings of the Datamanager have a form this integration does not know. Nothing was written. | Please report it as an [issue](https://github.com/callifo/fronius_modbus/issues), with a file from [the inverter dump tool](#the-inverter-dump-tool). |
 | Writing to the inverter failed: … | The inverter did not take the write over Modbus or its web interface: it is busy, offline or refused it. For a web interface setting the text after the colon names the fields it refused, for example `permissionFailure` when the chosen role may not change them. Check that it answers and try again. |
 | The value was refused: … | The inverter or the integration refused the value; the text after the colon says why. |
 | The value must be between … and …. / The value must be a whole number. | Enter a value inside the range, as a whole number where asked. |

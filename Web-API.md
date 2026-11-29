@@ -15,6 +15,11 @@ An entry uses exactly one of:
 | Technician | The local `technician` login. It covers everything the customer role does and adds the export soft limit. |
 | Without the web API | No login; the entry runs on Modbus and the endpoints that need no login. |
 
+On a Datamanager (SnapINverter, Symo Hybrid) the customer login opens
+nothing, and *Technician* uses the Datamanager's `service` login, which reads
+its export limit (see
+[On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter)).
+
 The role is the login used when you open the inverter's web interface in a
 browser by its address in your network. Your installer should have provided
 it. It is **not** the Solar.web login of Fronius' cloud. To switch the role,

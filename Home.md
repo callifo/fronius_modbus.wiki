@@ -28,9 +28,10 @@ over, except the module sensors when coming straight from 0.2.7 or older (see
   reports yet; Fronius publishes the same SunSpec register maps for them,
   without the storage model.
 - Older inverters with a **Datamanager** (the SnapINverter family: Symo,
-  Primo, Eco, Galvo without GEN24) are untested. Their Web API has other
-  logins and paths, so they can only be set up *Without the web API*, with
-  the Datamanager's Modbus set to the `int+SF` model type.
+  Primo, Eco, Galvo without GEN24, and the Symo Hybrid) are set up
+  *Without the web API* or with the technician role. No 1.x version is
+  confirmed on one yet, see
+  [On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter).
 - Keep the inverter's firmware up to date; the integration is only tested on
   recent firmware.
 

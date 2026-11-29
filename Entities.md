@@ -8,7 +8,8 @@ with the `technician` role and every value the inverter's web interface can
 report. Each further PV string adds the four *MPPT module N* sensors again,
 and no inverter reports every component value, so a real installation has a
 different count. The rows *Energy management output 1 to 4* and *1 to 4
-reason* stand for four entities each.
+reason* stand for four entities each. The rows whose source is a Datamanager
+come on top, 12 entities a GEN24 does not have.
 
 ## Which entities your inverter gets
 
@@ -32,6 +33,12 @@ An entity whose source the inverter does not have is not created:
   *Without the web API* has none of them. *Web API (technician role)* rows
   need the `technician` role; with the `customer` role they are created but
   stay unavailable.
+- **Datamanager** rows (SnapINverter, Symo Hybrid, see
+  [On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter))
+  come only from a Datamanager. With several inverters on one Datamanager,
+  the site sensors, the export limit and the meters belong to the entry set up
+  first. *Datamanager (technician role)* rows need the `technician` role, which
+  logs in as the Datamanager's `service` user.
 - **Web interface (no login)** entities - the component sensors and the
   inverter's events - need no login, so an entry without the web API has
   them too. A component value the inverter does not report creates no
@@ -58,7 +65,9 @@ under the device's diagnostics.
 - **Source** is the SunSpec model a Modbus value is read from (*Modbus 124* is
   the storage model, *Modbus 201-204* the meter models), or the web side:
   *Web interface (no login)* for the inverter's component and event
-  endpoints, *Web API* for the values that need a login.
+  endpoints, *Web API* for the values that need a login. *Datamanager
+  register* is one of a Datamanager's own registers, numbered as in Fronius'
+  manual.
 - **Unit** is the unit Home Assistant shows.
 - **Values** gives a number's range and step. `WChaMax` is the battery's
   charge/discharge reference power (model 124), `WMax` the inverter's rated
@@ -133,6 +142,17 @@ under the device's diagnostics.
 | Web API Modbus restriction IP | Web-API-Modbus-Beschränkungs-IP | sensor | - | Web API (any role) |  | diagnostic |
 | Web API SunSpec mode | Web-API-SunSpec-Modus | sensor | - | Web API (any role) |  | diagnostic |
 | Export soft limit | Weiche Einspeisebegrenzung | sensor | W | Web API (technician role) |  |  |
+| State code | Statuscode | sensor | - | Datamanager register 214 |  | diagnostic |
+| Site power | Anlagenleistung | sensor | W | Datamanager registers 500-513 |  | disabled by default with one inverter |
+| Site energy today | Anlagenenergie heute | sensor | Wh | Datamanager registers 500-513 |  | disabled by default with one inverter |
+| Site energy this year | Anlagenenergie dieses Jahr | sensor | Wh | Datamanager registers 500-513 |  | disabled by default with one inverter |
+| Site energy total | Anlagenenergie gesamt | sensor | Wh | Datamanager registers 500-513 |  | disabled by default with one inverter |
+| Export soft limit | Weiche Einspeisebegrenzung | sensor | W | Datamanager (technician role) |  | diagnostic |
+| Export soft limit state | Weiche Einspeisebegrenzung aktiv | sensor | - | Datamanager (technician role) | see below | diagnostic |
+| Export hard limit | Harte Einspeisebegrenzung | sensor | W | Datamanager (technician role) |  | diagnostic |
+| Export hard limit state | Harte Einspeisebegrenzung aktiv | sensor | - | Datamanager (technician role) | see below | diagnostic |
+| Export limit mode | Modus der Einspeisebegrenzung | sensor | - | Datamanager (technician role) | see below | diagnostic |
+| Export limit fail-safe mode | Fail-Safe der Einspeisebegrenzung | sensor | - | Datamanager (technician role) | see below | diagnostic |
 | AC module 1 temperature | Temperatur AC-Modul 1 | sensor | °C | Web interface (no login) |  |  |
 | AC module 2 temperature | Temperatur AC-Modul 2 | sensor | °C | Web interface (no login) |  |  |
 | AC module 3 temperature | Temperatur AC-Modul 3 | sensor | °C | Web interface (no login) |  |  |
@@ -200,6 +220,8 @@ States (key and English text):
 - **Grid valid** (sensor): `yes` Yes, `no` No
 - **Output limited** (sensor): `yes` Yes, `no` No
 - **Surplus power available** (sensor): `yes` Yes, `no` No
+- **Export soft limit state**, **Export hard limit state**, **Export limit fail-safe mode** (sensor): `disabled` Disabled, `enabled` Enabled
+- **Export limit mode** (sensor): `entire_system` Entire system
 
 ### Controls and events
 
@@ -208,6 +230,7 @@ States (key and English text):
 | AC limit rate | AC-Leistungsbegrenzung | number | W | Modbus 123 | 0 to `WMax`, step 10 |  |
 | Power factor | Leistungsfaktor | number | - | Modbus 123 | -1 to 1, step 0.001 |  |
 | Export soft limit | Weiche Einspeisebegrenzung | number | W | Web API (technician role) | 0 to the inverter's hard or protection limit, step 10 | Up to 1000000 W while neither limit is switched on. |
+| Export soft limit | Weiche Einspeisebegrenzung | number | W | Datamanager (technician role) | 0 to the site's power or 1 W below a switched-on hard limit, step 1 | disabled by default. Up to 1000000 W while neither is known. |
 | AC limit enable | AC-Leistungsbegrenzung aktivieren | select | - | Modbus 123 | see below |  |
 | Inverter connection | Wechselrichterverbindung | select | - | Modbus 123 | see below |  |
 | Power factor control | Leistungsfaktor-Steuerung | select | - | Modbus 123 | see below |  |
@@ -338,6 +361,7 @@ The meaning of each entity, with the register or field behind it. The controls a
 | AC limit rate | The AC limit in watts as the inverter holds it; the control of the same name sets it. |
 | Isolation Resistance | The DC isolation resistance in MΩ. |
 | Export soft limit | The soft export limit in watts as the inverter holds it, over the Web API; unknown while it is off. Requires the `technician` role; set it with the control of the same name. |
+| Site power<br>Site energy today<br>Site energy this year<br>Site energy total | On a Datamanager: the power and the energies of every inverter on it together (registers 500 to 513). With one inverter they repeat its own values, so they are off by default then. |
 | Load | The household's net demand, derived from the primary smart meter. For a meter at the feed-in point it is the meter's power plus the inverter's AC power, read right after each other; for a meter in the consumption path it is that meter's power. Generation behind the meter that the inverter does not see (a balcony inverter, an AC-coupled battery) is not in it, so it is the consumption minus that generation and negative while that generation exports. It needs the meter's location from the inverter's `PowerMeter` endpoint and is unknown without it, and for an update in which the inverter and meter reads lie more than half a second apart. |
 
 ### Inverter diagnostics
@@ -348,6 +372,8 @@ The meaning of each entity, with the register or field behind it. The controls a
 | Energy management output 1 to 4<br>Energy management output 1 to 4 reason | From 1.4.0b3. Whether the relay the inverter's energy management switches is on, and why (`/api/status/emrs`). Off by default; enable the ones you use. |
 | Throttle reason | Why the inverter holds its output back right now; see [[Events and Throttling]]. |
 | Status<br>Vendor status | The SunSpec operating state (`St`) and the Fronius vendor state code (`StVnd`). |
+| State code | On a Datamanager: the inverter's current state code (register 214), the number its manual explains. Not read on a Symo Hybrid. |
+| Export soft limit<br>Export soft limit state<br>Export hard limit<br>Export hard limit state<br>Export limit mode<br>Export limit fail-safe mode | On a Datamanager with the technician role: its export limit, from its web interface, read every 60 seconds at most. The control *Export soft limit* sets the soft limit and switches it on; nobody has confirmed this write on a device yet. |
 | Event severity | The Modbus event bits (`EvtVnd2`); the events themselves come from the web interface, see [[Events and Throttling]]. |
 | Control mode | The active inverter controls (model 122 `StActCtl`): power reduction, constant reactive power, constant power factor. |
 | PV connection<br>Storage connection<br>Electrical connection | The connection states of model 122 (`PVConn`, `StorConn`, `ECPConn`). |

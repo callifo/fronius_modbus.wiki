@@ -116,6 +116,67 @@ interface.
 Reading over Modbus stays open to every host either way. Without the web API
 nothing is written, so the choice has no effect.
 
+## On a Datamanager (SnapINverter)
+
+Older inverters, such as Symo, Primo, Eco and Galvo without GEN24, and the
+Symo Hybrid answer through a Datamanager (on the Symo Hybrid, a
+Hybridmanager). The integration follows Fronius'
+[Datamanager manual](https://manuals.fronius.com/html/4204102049/en-US.html)
+there. This section describes 1.5.0b1 and later; up to 1.4.2 only inverter 1
+was read, without its meters and without a login. No 1.x version is confirmed
+on such a device yet; a report in
+[issue 110](https://github.com/callifo/fronius_modbus/issues/110) helps.
+
+1. On the *Modbus* page of the Datamanager's web interface, set **Data output
+   via Modbus** to `tcp` and the port to 502. For the controls, switch on
+   **Inverter control via Modbus** too.
+2. In the setup, choose *Technician* or *Without the web API (Modbus only)*.
+   *Technician* logs in with the password of the Datamanager's `service`
+   login and reads its export limit. The customer login opens nothing there;
+   the setup says so.
+3. If the Datamanager uses the `float` SunSpec model type, the setup asks
+   whether to switch it to `int+SF`, and does so only after you agree. This
+   moves Modbus addresses for every device that reads the Datamanager, for
+   example an energy manager, which may need adjusting then. You can also set
+   `int+SF` yourself on the same *Modbus* page. Split-phase inverters are not
+   offered the switch, as they are not read after it.
+4. With several inverters on the Datamanager, or one whose number is not 1,
+   the setup asks for the inverter's number, 00 to 99, as set in the
+   inverter's menu. Set the Datamanager's address up once for each inverter.
+
+What to expect:
+
+- **Smart meters:** read on Modbus units 240 to 244, where Fronius' manual
+  places them.
+- **Several inverters:** each one is an entry of its own. The meters, `Load`,
+  the site sensors and the export limit belong to one entry, the first one set
+  up, and only that entry can use the technician role. Set the others up
+  without the web API. Disabling that entry hides them; after deleting it,
+  another entry takes them over at its next start, as new entities.
+- **`Load`:** unknown while several inverters share the Datamanager, as one
+  entry reads only one of them, unless the meter is installed in the
+  consumption path.
+- **State code and site totals:** `State code` is the number the inverter's
+  manual explains; on a Symo Hybrid it is not read, as Fronius' register
+  table rules it out there. `Site power` and
+  `Site energy today`, `this year` and `total` add up every inverter on the
+  Datamanager. They are off by default unless several inverters share it.
+- **Export limit (technician):** the soft and the hard limit with their
+  states, the mode and the fail-safe mode, read every 60 seconds at most. The
+  number `Export soft limit` sets the soft limit and switches it on. It is off
+  by default, as nobody has confirmed this write on a device yet: check the
+  value on the Datamanager's web page after the first change. Without a meter
+  the limit applies to what the system generates (Fronius' manual).
+- **Battery (Symo Hybrid):** its second input is the battery. The storage
+  sensors show its power, charging or discharging as the battery's status
+  says, and `PV power` counts only the first input. The two storage lifetime
+  energies stay unknown, as the input has one counter for both directions.
+- **Without the web API:** the entry asks the Datamanager for no pages it does
+  not have and creates no event entities. Event entities an entry already has
+  stay without a value; you can delete them.
+- **Controls:** other controls can have a higher priority on the device, so a
+  value set over Modbus may not take effect.
+
 ## Configure and Reconfigure
 
 Both change the settings of the setup: host, role, the intervals and the
