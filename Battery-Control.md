@@ -134,8 +134,9 @@ Across a restart of Home Assistant or a reload of the entry, such a mode is
 kept once a poll has shown the inverter holding it. After the restart it stays
 only while the inverter still holds exactly the same values. As soon as the
 inverter shows any change, or Home Assistant writes again, the registers decide
-as usual. A mode chosen just before the restart, before the next poll, is not
-kept. Up to 1.4.2 nothing was kept, so after the update select such a mode
+as usual. While a mode is kept this way, a limit is refused when the
+inverter's storage registers cannot be read. A mode chosen just before the
+restart, before the next poll, is not kept. Up to 1.4.2 nothing was kept, so after the update select such a mode
 once more. A small limit instead of 0 W, such as 10 W, never reads like a
 block mode and needs none of this.
 

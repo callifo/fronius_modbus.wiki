@@ -36,6 +36,7 @@
 | The storage mode is set to Charge from Grid, but … | The mode is set, but grid charging could not be allowed in the inverter's battery configuration; allow it there, or log in again (see [Battery Control](Battery-Control#charging-from-the-grid)). |
 | The Modbus storage reserve is set, but the inverter's web interface did not take it as SoC minimum; the two minimums now differ | Set one of the two minimums again (see [Battery Control](Battery-Control#two-minimum-soc-values)). |
 | The inverter's web interface did not answer. | Check that the inverter is on and reachable. |
+| The inverter's storage settings could not be read to confirm the storage mode kept across the restart. Try again. | Try again once the inverter answers, or select the storage mode again (see [Battery Control](Battery-Control#storage-control-modes)). |
 | Writing to the inverter failed: … | The inverter did not take the write over Modbus or its web interface: it is busy, offline or refused it. For a web interface setting the text after the colon names the fields it refused, for example `permissionFailure` when the chosen role may not change them. Check that it answers and try again. |
 | The value was refused: … | The inverter or the integration refused the value; the text after the colon says why. |
 | The value must be between … and …. / The value must be a whole number. | Enter a value inside the range, as a whole number where asked. |
