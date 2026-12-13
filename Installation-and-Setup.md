@@ -123,8 +123,9 @@ Symo Hybrid answer through a Datamanager (on the Symo Hybrid, a
 Hybridmanager). The integration follows Fronius'
 [Datamanager manual](https://manuals.fronius.com/html/4204102049/en-US.html)
 there. This section describes 1.5.0b1 and later; up to 1.4.2 only inverter 1
-was read, without its meters and without a login. No 1.x version is confirmed
-on such a device yet; a report in
+was read, without its meters and without a login. Reading and writing over Modbus with
+1.5.0b1 is reported to work on one Datamanager; its meters and the export
+limit are not confirmed yet. A report in
 [issue 110](https://github.com/callifo/fronius_modbus/issues/110) helps.
 
 1. On the *Modbus* page of the Datamanager's web interface, set **Data output
@@ -133,7 +134,9 @@ on such a device yet; a report in
 2. In the setup, choose *Technician* or *Without the web API (Modbus only)*.
    *Technician* logs in with the password of the Datamanager's `service`
    login and reads its export limit. The customer login opens nothing there;
-   the setup says so.
+   the setup says so. With 1.5.0b1, *Technician* can end with *Failed to
+   connect* while Modbus works; set the entry up *Without the web API* then,
+   which leaves out only the export limit.
 3. If the Datamanager uses the `float` SunSpec model type, the setup asks
    whether to switch it to `int+SF`, and does so only after you agree. This
    moves Modbus addresses for every device that reads the Datamanager, for
@@ -152,7 +155,8 @@ What to expect:
   the site sensors and the export limit belong to one entry, the first one set
   up, and only that entry can use the technician role. Set the others up
   without the web API. Disabling that entry hides them; after deleting it,
-  another entry takes them over at its next start, as new entities.
+  another entry takes them over at its next start, as new entities. For the
+  export limit, reconfigure that entry with the technician role.
 - **`Load`:** unknown while several inverters share the Datamanager, as one
   entry reads only one of them, unless the meter is installed in the
   consumption path.
@@ -166,7 +170,8 @@ What to expect:
   number `Export soft limit` sets the soft limit and switches it on. It is off
   by default, as nobody has confirmed this write on a device yet: check the
   value on the Datamanager's web page after the first change. Without a meter
-  the limit applies to what the system generates (Fronius' manual).
+  configured in the Datamanager the limit applies to what the system
+  generates, not only to the feed-in (Fronius' manual).
 - **Battery (Symo Hybrid):** its second input is the battery. The storage
   sensors show its power, charging or discharging as the battery's status
   says, and `PV power` counts only the first input. The two storage lifetime
@@ -186,7 +191,7 @@ is saved, and both refuse a host another entry already serves.
 - **Configure** always offers the password step, so a stored token can be
   replaced; leave the password empty to keep it.
 - **Reconfigure** asks for the password only when no stored token exists for
-  the host and role.
+  the host and role, or the inverter refuses the stored one.
 
 A change reloads the entry.
 Switching an existing entry to *Without the web API* removes the entities that
@@ -207,4 +212,5 @@ need the login; their history stays (see [[Web API]]).
    SunSpec model type, *Allow Control*, *Restrict Control*, port and
    addresses) stay as they are; change them in the inverter's web interface if
    you no longer need them.
-5. If you installed it from the Marketplace or HACS, uninstall it there as well.
+5. If you installed it from the Marketplace or HACS, uninstall it there as
+   well, once no entry is left.

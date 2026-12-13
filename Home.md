@@ -29,8 +29,9 @@ over, except the module sensors when coming straight from 0.2.7 or older (see
   without the storage model.
 - Older inverters with a **Datamanager** (the SnapINverter family: Symo,
   Primo, Eco, Galvo without GEN24, and the Symo Hybrid) are set up
-  *Without the web API* or with the technician role. No 1.x version is
-  confirmed on one yet, see
+  *Without the web API* or with the technician role. Modbus reading and
+  writing with 1.5.0b1 is reported to work on one; the rest is not
+  confirmed yet, see
   [On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter).
 - Keep the inverter's firmware up to date; the integration is only tested on
   recent firmware.

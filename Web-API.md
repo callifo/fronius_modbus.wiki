@@ -110,7 +110,7 @@ only.
 
 ## Without the web API
 
-Choose *Without the web API* as the role to run the entry on Modbus alone. No
+Choose *Without the web API* as the role to run the entry without a login. No
 password is asked for and no token is stored. Set the inverter's Modbus by
 hand first (see [Installation and Setup](Installation-and-Setup#at-the-inverter));
 without a login the setup cannot set any of it. It reports *Modbus did not

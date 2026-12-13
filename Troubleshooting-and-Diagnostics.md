@@ -42,10 +42,10 @@
 | The storage mode is set to Charge from Grid, but … | The mode is set, but grid charging could not be allowed in the inverter's battery configuration; allow it there, or log in again (see [Battery Control](Battery-Control#charging-from-the-grid)). |
 | The Modbus storage reserve is set, but the inverter's web interface did not take it as SoC minimum; the two minimums now differ | Set one of the two minimums again (see [Battery Control](Battery-Control#two-minimum-soc-values)). |
 | The inverter's web interface did not answer. | Check that the inverter is on and reachable. |
-| The inverter's storage settings could not be read to confirm the storage mode kept across the restart. Try again. | Try again once the inverter answers, or select the storage mode again (see [Battery Control](Battery-Control#storage-control-modes)). |
+| The inverter's storage settings could not be read to confirm the storage mode kept across the restart. Try again. | Try again once the inverter answers, or select the storage mode again and set its limits again (see [Battery Control](Battery-Control#storage-control-modes)). |
 | The Datamanager did not confirm the new export limit. It may hold the old or the new value: check its web page. | Check the soft limit on the Datamanager's web page and set it again if needed. |
 | The export limit settings of the Datamanager have a form this integration does not know. Nothing was written. | Please report it as an [issue](https://github.com/callifo/fronius_modbus/issues), with a file from [the inverter dump tool](#the-inverter-dump-tool). |
-| Writing to the inverter failed: … | The inverter did not take the write over Modbus or its web interface: it is busy, offline or refused it. For a web interface setting the text after the colon names the fields it refused, for example `permissionFailure` when the chosen role may not change them. Check that it answers and try again. |
+| Writing to the inverter failed: … | The inverter did not take the write over Modbus or its web interface: it is busy, offline or refused it. For a web interface setting the text after the colon names the fields it refused, for example `permissionFailure` when the chosen role may not change them. A storage mode is written in several steps, so the inverter may hold part of it: check the mode and its limits before trying again. If the text says a control could not be re-enabled, `AC limit enable` or `Power factor control` is off now: switch it on again. |
 | The value was refused: … | The inverter or the integration refused the value; the text after the colon says why. |
 | The value must be between … and …. / The value must be a whole number. | Enter a value inside the range, as a whole number where asked. |
 
@@ -67,7 +67,7 @@ Home Assistant shows *Reauthentication required* on the integration when an
 entry has no valid token for its host and role, for example after the
 password was changed on the inverter, or for an entry migrated from an older
 version. Follow it to enter the role's password again, or choose *Without the
-web API* to run the entry on Modbus alone. Until then the entities that need
+web API* to run the entry without a login. Until then the entities that need
 the login stay unavailable. An entry that starts without a valid token does not
 poll the inverter's web interface at all, so the component sensors, the
 events, the energy management outputs and the throttle reason's limit flags

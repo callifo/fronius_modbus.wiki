@@ -49,7 +49,8 @@ The integration reloads its entry on its own when:
 ## Values that could not be read
 
 - A value that could not be read shows as unavailable or unknown, except an
-  energy total, which keeps its last value.
+  energy total, which keeps its last value. The Datamanager's `Site energy
+  today`, `this year` and `total` are plain sensors and turn unavailable.
 - Each part - the inverter, a meter, the battery, the Web API - is logged once
   when it stops answering and once when it answers again.
 - After three Modbus timeouts in a row the connection is closed and opened
@@ -58,7 +59,7 @@ The integration reloads its entry on its own when:
   entry shows *Failed setup, will retry*. Home Assistant tries again, first
   after a few seconds, then at longer intervals up to every 10 minutes, until
   the inverter answers.
-- An energy total ignores a drop and an implausible jump, but accepts a
+- An energy total (not the Datamanager's site energies) ignores a drop and an implausible jump, but accepts a
   genuine counter reset, such as a replaced meter, after three readings that
   agree.
 
@@ -68,10 +69,11 @@ The integration reloads its entry on its own when:
   Modbus and over the Web API. The comparison is made against a fresh read,
   so a value another controller changed in between is still written.
 - The storage controls check a value against the registers the inverter holds
-  right now before writing (see [[Battery Control]]).
+  right now before writing, when they can be read (see [[Battery Control]]).
 - A new value for an active AC limit or power factor is applied by switching
   the control off and on around the write, as the inverter requires; if the
-  write fails, the control is switched back on. Setting `AC limit rate` first
+  write fails, the integration switches the control back on; if that fails
+  too, the error says so. Setting `AC limit rate` first
   and then enabling `AC limit enable` avoids that the limit the inverter
   still holds applies for a moment.
 - After a battery setting written over the Web API the inverter's Modbus can
@@ -92,9 +94,10 @@ so it can run beside other integrations that talk to the same inverter.
 
 - **Load** is the household's net demand, from the primary smart meter: for
   a meter at the feed-in point the meter's power plus the inverter's AC power,
-  for a meter in the consumption path that meter's power. The meter is read
-  right after the inverter, and an update in which the two reads lie more than
-  half a second apart has no load. Generation behind the meter that the
+  for a meter in the consumption path that meter's power. An update in which
+  the meter or the inverter did not answer has no load. For a meter at the
+  feed-in point the meter is read right after the inverter, and an update in
+  which the two reads lie more than half a second apart has no load. Generation behind the meter that the
   inverter does not see, such as a balcony inverter or an AC-coupled battery,
   is not in it: the value is the consumption minus that generation, and
   negative while that generation exports. It needs the meter's location,

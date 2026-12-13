@@ -92,10 +92,10 @@ Where the states come from, measured on a GEN24 and a Verto:
   `ACBRIDGE_VALUE_POWERACTIVE_PRODUCTION_LIMIT_REACHED_U8` while a limit in
   watts does. They need no login, so an entry without the web API has them
   too.
-- The Modbus signals only say a limit is switched on: `StActCtl` bit 0
-  (model 122) is set as soon as the AC limit is enabled, even at 100 %, and a
-  GEN24 left `St` at normal while it throttled. They are not used for the
-  reason.
+- `StActCtl` bit 0 (model 122) only says a limit is switched on: it is set
+  as soon as the AC limit is enabled, even at 100 %, so it is not used for the
+  reason. `St` gives `inverter_state`, but a GEN24 left it at normal while it
+  throttled.
 - The flags come with the web poll, which updates the sensor on its own, so
   the reason can trail a change by up to the web interval (default 60 s).
   While Modbus is down the sensor stays available as long as the web poll

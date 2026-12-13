@@ -54,6 +54,7 @@ against the old texts (`is_state(..., "Auto")`,
   genuine counter reset after three readings that agree; the earlier
   integration refuses every lower value for good.
 - A control set to the value the inverter already holds writes nothing.
+  Selecting the storage mode that is already selected still resets its limits.
 - The meter is read right after the inverter, so a load step between the two
   reads no longer shows in `Load` as a spike (see [[How Data Updates]]).
 - If the inverter does not answer when Home Assistant starts, Home Assistant
@@ -96,9 +97,10 @@ against the old texts (`is_state(..., "Auto")`,
   `SoC Minimum (Web API)` are writable while the new `Web API SoC mode` is
   *Manual*. The earlier integration tied them to
   `Self-consumption optimisation`.
-- `Grid charge power` and `Grid discharge power` scale by their own rate
-  maximum; the earlier integration wrote each against the opposite one. If the
-  two maximums differ, check the values your automations set.
+- `Grid charge power` and `Grid discharge power` convert watts with `WChaMax`
+  too, and only without it with their own rate maximum; the earlier
+  integration wrote each against the opposite one. If `WChaMax` and the two
+  maximums are not all the same, check the values your automations set.
 - `PV charge limit` and `Discharge limit` convert watts with `WChaMax`, the
   reference Fronius documents, instead of the battery's nameplate rating. If
   the two differ, check the values your automations set.
@@ -188,8 +190,9 @@ folder when it removes a repository, so the other order deletes the new files.
 ### If you already deleted 0.1.9
 
 From 1.4.0b3, setting the inverter up again takes over what the deleted 0.1.9
-entry left behind. This works only for the first setup, and only while there is
-no other entry of this integration. An entry that is already set up takes
+entry left behind. This works only for the first setup, only while there is
+no other entry of this integration, and only if one deleted entry left
+entities behind: with two, nothing is taken over. An entry that is already set up takes
 nothing over later, even after an update. Do it within 30 days: Home Assistant
 may remove what was left behind after that.
 

@@ -18,8 +18,10 @@ An entity whose source the inverter does not have is not created:
 - **Battery storage** entities need the SunSpec storage model 124; the
   battery device appears only with it. So do the *Storage …* sensors on the
   inverter (the model 160 channels and *Storage connection*).
-- **L2 and L3** values need a three-phase inverter or meter; a single-phase
-  meter also has no *AC voltage Line to Line*.
+- **L2 and L3** values over Modbus need a three-phase inverter or meter; a
+  single-phase meter also has no *AC voltage Line to Line*. The web interface's
+  per-phase values are created for all three phases and stay unknown for a
+  phase the inverter does not have.
 - **MPPT module N** sensors come once per PV string (model 160). N counts from
   0 in the order of model 160: the first string is *MPPT module 0*. A string
   that is dark at the first setup gets its sensors once it sends a value.
@@ -46,7 +48,8 @@ An entity whose source the inverter does not have is not created:
   temperature, *Surplus power available*, and the output power and battery
   limit fields older firmware lacks. Firmware without the component
   endpoints gets none of them. One reported before keeps its entity, as
-  unknown. A value that appears later gets its entity at the next reload of
+  unknown. If the endpoint could not be read at the first setup, or reports
+  none of these values, they are created and stay unknown until reported. A value that appears later gets its entity at the next reload of
   the entry.
 
 Entities marked *disabled by default* are created but disabled; enable them on
@@ -391,7 +394,7 @@ The meaning of each entity, with the register or field behind it. The controls a
 | State of charge | The current battery level (`ChaState`). |
 | Charge status | `holding` / `charging` / `discharging` (plus `off`, `empty`, `full`, `testing`). |
 | Modbus storage reserve | Model 124 `MinRsvPct`. Not the SoC minimum of the inverter's own UI; see [Battery Control](Battery-Control#two-minimum-soc-values). |
-| Core storage control mode | The storage control register (`StorCtl_Mod`) as the direction the battery is driven: in `Charge from Grid` it shows `charge`, in `Discharge to Grid` `discharge`; diagnostic. `Storage Control Mode` is the one to set. |
+| Core storage control mode | The storage control register (`StorCtl_Mod`) as the direction the battery is driven: in `Charge from Grid` it shows `charge` (at 0 W `discharge`, unless Modbus grid charging `ChaGriSet` is on), in `Discharge to Grid` `discharge`; diagnostic. `Storage Control Mode` is the one to set. |
 | Charging power<br>Discharging power | The charge and discharge rates (`InWRte`, `OutWRte`) as the registers hold them, in percent of `WChaMax`; a negative rate is a grid mode's power. A rate `StorCtl_Mod` keeps off is ignored by the inverter and may hold what another controller left; diagnostic. |
 | Charge/discharge reference power | `WChaMax`, the power the rates are a percentage of; diagnostic. |
 | Grid charging | Whether the storage may charge from the grid (`ChaGriSet`); diagnostic. |
