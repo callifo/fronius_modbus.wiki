@@ -8,9 +8,11 @@
 - **Negative prices or an export cap:** limit the inverter's output with
   `AC limit enable` and `AC limit rate`, or, with the technician role, only
   the feed-in with the export soft limit. Setting the export soft limit also
-  switches it on; switch it off in the inverter's web interface. It needs
-  export limitation switched on in the inverter (*Power Control* on its
-  Export Limitation page).
+  switches it on; switch it off in the inverter's web interface. On a GEN24
+  it needs export limitation switched on in the inverter (*Power Control* on
+  its Export Limitation page). On a Datamanager without a meter it limits what
+  the system generates, not only the feed-in (see
+  [On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter)).
 - **Keeping energy for later:** hold the battery for the evening or for backup
   power with `Block Discharging`, the `Modbus storage reserve` (it applies in a
   Modbus storage mode, not in `Auto`), or the `Backup reserve` of the
@@ -26,7 +28,9 @@
 The automations below go into `automations.yaml`, as items of its list. The
 entity IDs are examples; take yours from *Settings → Devices & services →
 Entities*. The storage mode is set first, then the value it uses: a mode
-change resets its rate (see [[Battery Control]]).
+change resets its rate (see [[Battery Control]]). Each automation sets the
+storage mode or the AC limit on its own; used together, the last one to run
+wins, so combine them into one automation that decides which comes first.
 
 ### Charge from the grid at night
 
@@ -55,6 +59,19 @@ in the morning:
   triggers:
     - trigger: time
       at: "05:00:00"
+    # Home Assistant or the select was down at 05:00.
+    - trigger: homeassistant
+      event: start
+    - trigger: state
+      entity_id: select.fronius_storage_control_mode
+      from: unavailable
+  conditions:
+    - condition: time
+      after: "05:00:00"
+      before: "02:00:00"
+    - condition: state
+      entity_id: select.fronius_storage_control_mode
+      state: charge_from_grid
   actions:
     - action: select.select_option
       target:
@@ -77,6 +94,8 @@ Keep the battery from discharging into the car while it charges:
     - trigger: state
       entity_id: binary_sensor.car_charging
       to: ["on", "off"]
+      # A sensor coming back after a restart is no end of charging.
+      not_from: ["unavailable", "unknown"]
   actions:
     - action: select.select_option
       target:
@@ -110,7 +129,9 @@ other means.
     - trigger: event
       event_type: automation_reloaded
     - trigger: state
-      entity_id: select.fronius_ac_limit_enable
+      entity_id:
+        - select.fronius_ac_limit_enable
+        - number.fronius_ac_limit_rate
       from: unavailable
   actions:
     - choose:
@@ -151,6 +172,9 @@ and add it to the target (see [[Events and Throttling]]).
 ```yaml
 - id: fronius_inverter_event_notify
   alias: "Inverter: notify on errors and warnings"
+  # Several events can come at once; the default mode would drop all but one.
+  mode: queued
+  max: 10
   triggers:
     - trigger: event.received
       target:
