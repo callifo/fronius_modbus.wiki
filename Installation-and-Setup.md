@@ -125,7 +125,7 @@ Hybridmanager). The integration follows Fronius'
 there. This section describes 1.5.0b1 and later; up to 1.4.2 only inverter 1
 was read, without its meters and without a login. Reading and writing over Modbus with
 1.5.0b1 is reported to work on one Datamanager (a Symo 8.2-3-M), and reading
-and setting its export limit with 1.5.0b2. The meters are not confirmed yet. A
+and setting its export limit with the fixes that came in 1.5.0b2. The meters are not confirmed yet. A
 report in
 [issue 110](https://github.com/callifo/fronius_modbus/issues/110) helps.
 
@@ -136,8 +136,7 @@ report in
    *Technician* logs in with the password of the Datamanager's `service`
    login and reads its export limit. The customer login opens nothing there;
    the setup says so. With 1.5.0b1, *Technician* can end with *Failed to
-   connect* while Modbus works; set the entry up *Without the web API* then,
-   which leaves out only the export limit.
+   connect* while Modbus works; update to 1.5.0b2 or later then.
 3. If the Datamanager uses the `float` SunSpec model type, the setup asks
    whether to switch it to `int+SF`, and does so only after you agree. This
    moves Modbus addresses for every device that reads the Datamanager, for
@@ -170,8 +169,8 @@ What to expect:
   states, the mode and the fail-safe mode, read every 60 seconds at most. The
   number `Export soft limit` sets the soft limit and switches it on. An entry
   set up with 1.5.0b1 has it switched off; enable it on the device page. A
-  change takes a few seconds; of several quick changes only the first and the
-  last value are written. Without a meter
+  change takes a few seconds; from 1.5.0b2, only the first and the last of
+  several quick changes are written. Without a meter
   configured in the Datamanager the limit applies to what the system
   generates, not only to the feed-in (Fronius' manual).
 - **Battery (Symo Hybrid):** its second input is the battery. The storage
