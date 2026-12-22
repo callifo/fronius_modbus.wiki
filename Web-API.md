@@ -17,7 +17,7 @@ An entry uses exactly one of:
 
 On a Datamanager (SnapINverter, Symo Hybrid) the customer login opens
 nothing, and *Technician* uses the Datamanager's `service` login, which reads
-its export limit (see
+and sets its export limit (see
 [On a Datamanager](Installation-and-Setup#on-a-datamanager-snapinverter)).
 
 The role is the login used when you open the inverter's web interface in a

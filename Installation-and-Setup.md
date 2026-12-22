@@ -125,8 +125,8 @@ Hybridmanager). The integration follows Fronius'
 there. This section describes 1.5.0b1 and later; up to 1.4.2 only inverter 1
 was read, without its meters and without a login. Reading and writing over Modbus with
 1.5.0b1 is reported to work on one Datamanager (a Symo 8.2-3-M), and reading
-and setting its export limit with the fixes that came in 1.5.0b2. The meters are not confirmed yet. A
-report in
+and setting its export limit with the fixes that came in 1.5.0b2. The meters
+are not confirmed yet. A report in
 [issue 110](https://github.com/callifo/fronius_modbus/issues/110) helps.
 
 1. On the *Modbus* page of the Datamanager's web interface, set **Data output
@@ -134,7 +134,7 @@ report in
    **Inverter control via Modbus** too.
 2. In the setup, choose *Technician* or *Without the web API (Modbus only)*.
    *Technician* logs in with the password of the Datamanager's `service`
-   login and reads its export limit. The customer login opens nothing there;
+   login and reads and sets its export limit. The customer login opens nothing there;
    the setup says so. With 1.5.0b1, *Technician* can end with *Failed to
    connect* while Modbus works; update to 1.5.0b2 or later then.
 3. If the Datamanager uses the `float` SunSpec model type, the setup asks
