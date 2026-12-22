@@ -233,7 +233,7 @@ States (key and English text):
 | AC limit rate | AC-Leistungsbegrenzung | number | W | Modbus 123 | 0 to `WMax`, step 10 |  |
 | Power factor | Leistungsfaktor | number | - | Modbus 123 | -1 to 1, step 0.001 |  |
 | Export soft limit | Weiche Einspeisebegrenzung | number | W | Web API (technician role) | 0 to the inverter's hard or protection limit, step 10 | Up to 1000000 W while neither limit is switched on. |
-| Export soft limit | Weiche Einspeisebegrenzung | number | W | Datamanager (technician role) | 0 to the site's power or 1 W below a switched-on hard limit, step 1 | disabled by default. Up to 1000000 W while neither is known. |
+| Export soft limit | Weiche Einspeisebegrenzung | number | W | Datamanager (technician role) | 0 to the site's power or 1 W below a switched-on hard limit, step 1 | Up to 1000000 W while neither is known. |
 | AC limit enable | AC-Leistungsbegrenzung aktivieren | select | - | Modbus 123 | see below |  |
 | Inverter connection | Wechselrichterverbindung | select | - | Modbus 123 | see below |  |
 | Power factor control | Leistungsfaktor-Steuerung | select | - | Modbus 123 | see below |  |
@@ -376,7 +376,7 @@ The meaning of each entity, with the register or field behind it. The controls a
 | Throttle reason | Why the inverter holds its output back right now; see [[Events and Throttling]]. |
 | Status<br>Vendor status | The SunSpec operating state (`St`) and the Fronius vendor state code (`StVnd`). |
 | State code | On a Datamanager: the inverter's current state code (register 214), the number its manual explains. Not read on a Symo Hybrid. |
-| Export soft limit<br>Export soft limit state<br>Export hard limit<br>Export hard limit state<br>Export limit mode<br>Export limit fail-safe mode | On a Datamanager with the technician role: its export limit, from its web interface, read every 60 seconds at most. The control *Export soft limit* sets the soft limit and switches it on; nobody has confirmed this write on a device yet. |
+| Export soft limit<br>Export soft limit state<br>Export hard limit<br>Export hard limit state<br>Export limit mode<br>Export limit fail-safe mode | On a Datamanager with the technician role: its export limit, from its web interface, read every 60 seconds at most. The control *Export soft limit* sets the soft limit and switches it on. |
 | Event severity | The Modbus event bits (`EvtVnd2`); the events themselves come from the web interface, see [[Events and Throttling]]. |
 | Control mode | The active inverter controls (model 122 `StActCtl`): power reduction, constant reactive power, constant power factor. |
 | PV connection<br>Storage connection<br>Electrical connection | The connection states of model 122 (`PVConn`, `StorConn`, `ECPConn`). |
