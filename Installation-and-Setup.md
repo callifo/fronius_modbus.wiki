@@ -126,8 +126,9 @@ there. This section describes 1.5.0b1 and later; up to 1.4.2 only inverter 1
 was read, without its meters and without a login. Reading and writing over Modbus with
 1.5.0b1 is reported to work on one Datamanager (a Symo 8.2-3-M), and reading
 and setting its export limit with the fixes that came in 1.5.0b2. The meters
-are not confirmed yet. A report in
-[issue 110](https://github.com/callifo/fronius_modbus/issues/110) helps.
+are not confirmed yet. If yours has one, please open a
+[new issue](https://github.com/callifo/fronius_modbus/issues/new) and say
+whether its values are right.
 
 1. On the *Modbus* page of the Datamanager's web interface, set **Data output
    via Modbus** to `tcp` and the port to 502. For the controls, switch on
